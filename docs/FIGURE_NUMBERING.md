@@ -14,6 +14,4 @@ The current publication package contains four main figures, four supplementary f
 | `Supplementary_Figure_2_P3_P4_Rule_Concordance` | `Supplementary_Figure_3_P3_P4_Rule_Concordance` (Supplementary Figure 3) |
 | `Graphical_Abstract` | `Graphical_Abstract` |
 
-The current build dispatcher writes the four main figures, four supplementary figures and graphical abstract using the existing Python layouts. Two supplementary title lines now display their current numbers. Their source values, panels and layout styling are unchanged; only those title lines required regenerated exports. All other frozen export files were renamed with their original bytes.
-
-Input filenames such as `Figure_5_Burden.csv` remain stable source-data identifiers used by the builders and result registry; they are not current publication export numbers.
+The build dispatcher writes four main figures, four supplementary figures, and the graphical abstract from the bundled aggregate source data. Numeric panels use the corrected final extraction; figure labels and implementation categories match the current manuscript. Editable PDF and SVG, 600-dpi TIFF, and previews are provided.

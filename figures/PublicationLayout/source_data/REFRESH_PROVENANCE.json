@@ -1,0 +1,25 @@
+{
+  "completion_status": "COMPLETE",
+  "frame_provenance": {
+    "extraction_completion_status": "COMPLETE",
+    "rows": 546028,
+    "sha256": "472ce439db0a103b79c83d054c3185c728d35e0c99b8863f9770d0a6d08792d1",
+    "source_integrity_status": "verified: corrected-frame hash matches COMPLETE extraction, reference staging, and downstream staging"
+  },
+  "analysis_summary_sha256": "7b9ae3c4bd69b870c184aac3c0eeec1561c8fb14a86987b122d8005a51fbc0c2",
+  "verified_analysis_artifact_sha256": {
+    "BENCHMARK_METRICS.csv": "1699129c64964c4c07bbbdeaa68b7a1fd1292de6ad85c30c73d65b3e35b0a411",
+    "BOUNDARY_INTERVALS.csv": "8d317bccfc14ca1d747c518a6a13c09b209e9c10d3a7a24f0497ff03aa05f9a9",
+    "P3_RULE_CONCORDANCE.csv": "b6754e881beed5093510c37cb2f091a473a1702b551e3ae548847d3b631970a5",
+    "P0_TO_P2_RETENTION.csv": "90d6e4d760e2e2c6543e359a54240b0f699686faadbd9532ab59ce33104be2b0",
+    "SAMPLING_DESIGN.csv": "1b60cbccf85ff2322c7e8c87c7886161c5c32b5ddb61870edb0e5d3b2f3c2a52",
+    "TRANSPORT_COMPUTABILITY.csv": "6deb4c6cc9741ba828a746b06b0cc81117450fb4b08119d81f49b3c8102acb21",
+    "MIMIC_PAIRED_DOWNSTREAM_BOOTSTRAP.csv": "462fd5ec08cad2261307e9db8535d4a84116aa964e40e129c34cf7593bdefd44",
+    "MIMIC_COHORT_BURDEN.csv": "d4822d6e9878b899a640b41445e1929708540563f242b111a638dd297abba534",
+    "MIMIC_SET_DECOMPOSITION.csv": "b37e9379caabebfd048fa18278cb4938089cfcae4c15fab3b4c6f5221700ca04",
+    "analysis_summary.json": "7b9ae3c4bd69b870c184aac3c0eeec1561c8fb14a86987b122d8005a51fbc0c2"
+  },
+  "refreshed_at_utc": "2026-11-29T20:12:52+00:00",
+  "scope": "Aggregate-only result figure source data; historical clinician-reference counts and approved external-context counts are unchanged.",
+  "publication_annotation": "SICdb P1 is a source-specific principal-code adaptation; all external counts are unchanged."
+}

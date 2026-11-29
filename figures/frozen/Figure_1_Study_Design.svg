@@ -2,7 +2,21 @@
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
 <svg xmlns:xlink="http://www.w3.org/1999/xlink" width="547.2pt" height="388.8pt" viewBox="0 0 547.2 388.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
-<defs>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-30T04:12:59.065261</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.7, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
  <g id="figure_1">
@@ -26,7 +40,7 @@ Q 14.82192 64.8744 14.82192 65.411552
 L 14.82192 104.623648 
 Q 14.82192 105.1608 19.004192 105.1608 
 z
-" clip-path="url(#pdb3bfddcd2)" style="fill: #eaf2f8; stroke: #4c78a8; stroke-width: 1.1; stroke-linejoin: miter"/>
+" clip-path="url(#pe014cbf5f3)" style="fill: #eaf2f8; stroke: #4c78a8; stroke-width: 1.1; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
     <path d="M 152.314112 105.1608 
@@ -39,7 +53,7 @@ Q 148.13184 64.8744 148.13184 65.411552
 L 148.13184 104.623648 
 Q 148.13184 105.1608 152.314112 105.1608 
 z
-" clip-path="url(#pdb3bfddcd2)" style="fill: #e8f5e9; stroke: #2a9d8f; stroke-width: 1.1; stroke-linejoin: miter"/>
+" clip-path="url(#pe014cbf5f3)" style="fill: #e8f5e9; stroke: #2a9d8f; stroke-width: 1.1; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
     <path d="M 285.624032 105.1608 
@@ -52,7 +66,7 @@ Q 281.44176 64.8744 281.44176 65.411552
 L 281.44176 104.623648 
 Q 281.44176 105.1608 285.624032 105.1608 
 z
-" clip-path="url(#pdb3bfddcd2)" style="fill: #fff4e6; stroke: #e69f00; stroke-width: 1.1; stroke-linejoin: miter"/>
+" clip-path="url(#pe014cbf5f3)" style="fill: #fff4e6; stroke: #e69f00; stroke-width: 1.1; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
     <path d="M 418.933952 105.1608 
@@ -65,11 +79,11 @@ Q 414.75168 64.8744 414.75168 65.411552
 L 414.75168 104.623648 
 Q 414.75168 105.1608 418.933952 105.1608 
 z
-" clip-path="url(#pdb3bfddcd2)" style="fill: #fdedec; stroke: #d55e00; stroke-width: 1.1; stroke-linejoin: miter"/>
+" clip-path="url(#pe014cbf5f3)" style="fill: #fdedec; stroke: #d55e00; stroke-width: 1.1; stroke-linejoin: miter"/>
    </g>
    <g id="text_1">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial'; fill: #18212b" transform="translate(51.681214 83.000901)">Evidence</text>
-    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial'; fill: #18212b" transform="translate(48.068714 93.081174)">availability</text>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial'; fill: #18212b" transform="translate(51.681214 82.334334)">Evidence</text>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial'; fill: #18212b" transform="translate(48.068714 92.753991)">availability</text>
    </g>
    <g id="patch_6">
     <path d="M 136.0662 85.0176 
@@ -82,8 +96,8 @@ z
 " style="fill: #65727e; stroke: #65727e; stroke-width: 1.3; stroke-linecap: round"/>
    </g>
    <g id="text_2">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial'; fill: #18212b" transform="translate(181.388009 82.007151)">Phenotype</text>
-    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial'; fill: #18212b" transform="translate(184.452071 94.135862)">definition</text>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial'; fill: #18212b" transform="translate(181.388009 82.334334)">Phenotype</text>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial'; fill: #18212b" transform="translate(184.452071 92.885241)">definition</text>
    </g>
    <g id="patch_7">
     <path d="M 269.37612 85.0176 
@@ -96,8 +110,8 @@ z
 " style="fill: #65727e; stroke: #65727e; stroke-width: 1.3; stroke-linecap: round"/>
    </g>
    <g id="text_3">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial'; fill: #18212b" transform="translate(323.871366 83.059495)">Cohort</text>
-    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial'; fill: #18212b" transform="translate(310.524491 93.146799)">membership</text>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial'; fill: #18212b" transform="translate(323.871366 82.399959)">Cohort</text>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial'; fill: #18212b" transform="translate(310.524491 92.819616)">membership</text>
    </g>
    <g id="patch_8">
     <path d="M 402.68604 85.0176 
@@ -110,11 +124,11 @@ z
 " style="fill: #65727e; stroke: #65727e; stroke-width: 1.3; stroke-linecap: round"/>
    </g>
    <g id="text_4">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial'; fill: #18212b" transform="translate(451.89613 83.059495)">Outcome</text>
-    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial'; fill: #18212b" transform="translate(453.278161 94.074924)">estimate</text>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial'; fill: #18212b" transform="translate(451.89613 82.399959)">Outcome</text>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial'; fill: #18212b" transform="translate(453.278161 92.819616)">estimate</text>
    </g>
    <g id="text_5">
-    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Arial'; text-anchor: middle; fill: #8c4a00" x="273.6" y="124.405296" transform="rotate(-0 273.6 124.405296)">Unavailable evidence remains unknown</text>
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Arial'; text-anchor: middle; fill: #8c4a00" x="273.6" y="124.409378" transform="rotate(-0 273.6 124.409378)">Unavailable evidence remains unknown</text>
    </g>
   </g>
   <g id="axes_2">
@@ -129,7 +143,7 @@ Q 13.34448 170.616544 13.34448 172.320096
 L 13.34448 205.113472 
 Q 13.34448 206.817024 15.162848 206.817024 
 z
-" clip-path="url(#pa5d2fc600b)" style="fill: #f5f8fa; stroke: #718096; stroke-width: 1.1; stroke-linejoin: miter"/>
+" clip-path="url(#p15127aad4d)" style="fill: #f5f8fa; stroke: #718096; stroke-width: 1.1; stroke-linejoin: miter"/>
    </g>
    <g id="patch_10">
     <path d="M 15.162848 248.341104 
@@ -142,7 +156,7 @@ Q 13.34448 212.140624 13.34448 213.844176
 L 13.34448 246.637552 
 Q 13.34448 248.341104 15.162848 248.341104 
 z
-" clip-path="url(#pa5d2fc600b)" style="fill: #f5f8fa; stroke: #718096; stroke-width: 1.1; stroke-linejoin: miter"/>
+" clip-path="url(#p15127aad4d)" style="fill: #f5f8fa; stroke: #718096; stroke-width: 1.1; stroke-linejoin: miter"/>
    </g>
    <g id="patch_11">
     <path d="M 15.162848 289.865184 
@@ -155,7 +169,7 @@ Q 13.34448 253.664704 13.34448 255.368256
 L 13.34448 288.161632 
 Q 13.34448 289.865184 15.162848 289.865184 
 z
-" clip-path="url(#pa5d2fc600b)" style="fill: #f5f8fa; stroke: #718096; stroke-width: 1.1; stroke-linejoin: miter"/>
+" clip-path="url(#p15127aad4d)" style="fill: #f5f8fa; stroke: #718096; stroke-width: 1.1; stroke-linejoin: miter"/>
    </g>
    <g id="patch_12">
     <path d="M 15.162848 331.389264 
@@ -168,7 +182,7 @@ Q 13.34448 295.188784 13.34448 296.892336
 L 13.34448 329.685712 
 Q 13.34448 331.389264 15.162848 331.389264 
 z
-" clip-path="url(#pa5d2fc600b)" style="fill: #f5f8fa; stroke: #718096; stroke-width: 1.1; stroke-linejoin: miter"/>
+" clip-path="url(#p15127aad4d)" style="fill: #f5f8fa; stroke: #718096; stroke-width: 1.1; stroke-linejoin: miter"/>
    </g>
    <g id="patch_13">
     <path d="M 15.162848 372.913344 
@@ -181,27 +195,27 @@ Q 13.34448 336.712864 13.34448 338.416416
 L 13.34448 371.209792 
 Q 13.34448 372.913344 15.162848 372.913344 
 z
-" clip-path="url(#pa5d2fc600b)" style="fill: #f5f8fa; stroke: #718096; stroke-width: 1.1; stroke-linejoin: miter"/>
+" clip-path="url(#p15127aad4d)" style="fill: #f5f8fa; stroke: #718096; stroke-width: 1.1; stroke-linejoin: miter"/>
    </g>
    <g id="text_6">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial'; fill: #18212b" transform="translate(111.13725 186.758679)">MIMIC</text>
-    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial'; fill: #18212b" transform="translate(66.530219 197.835046)">Reference + downstream</text>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial'; fill: #18212b" transform="translate(111.13725 186.099143)">MIMIC</text>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial'; fill: #18212b" transform="translate(66.530219 196.5188)">Reference + downstream</text>
    </g>
    <g id="text_7">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial'; fill: #18212b" transform="translate(114.464594 228.282759)">eICU</text>
-    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial'; fill: #18212b" transform="translate(70.030219 238.370063)">Multi-hospital transport</text>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial'; fill: #18212b" transform="translate(114.464594 227.623223)">eICU</text>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial'; fill: #18212b" transform="translate(70.030219 238.04288)">Multi-hospital transport</text>
    </g>
    <g id="text_8">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial'; fill: #18212b" transform="translate(108.914594 269.806839)">NWICU</text>
-    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial'; fill: #18212b" transform="translate(60.853656 279.955081)">Structured-data application</text>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial'; fill: #18212b" transform="translate(108.914594 269.075397)">NWICU</text>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial'; fill: #18212b" transform="translate(60.853656 279.638866)">Structured-data application</text>
    </g>
    <g id="text_9">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial'; fill: #18212b" transform="translate(111.413031 311.328575)">SICdb</text>
-    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial'; fill: #18212b" transform="translate(65.842719 321.479161)">Small-sample application</text>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial'; fill: #18212b" transform="translate(111.413031 310.599477)">SICdb</text>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial'; fill: #18212b" transform="translate(65.842719 321.162946)">Small-sample application</text>
    </g>
    <g id="text_10">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial'; fill: #18212b" transform="translate(112.245062 352.854999)">HiRID</text>
-    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial'; fill: #18212b" transform="translate(74.541937 363.870428)">AP codes unavailable</text>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial'; fill: #18212b" transform="translate(112.245062 352.195463)">HiRID</text>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial'; fill: #18212b" transform="translate(74.538812 362.61512)">AP codes unavailable</text>
    </g>
   </g>
   <g id="axes_3">
@@ -216,7 +230,7 @@ Q 265.27536 168.27416 265.27536 169.977712
 L 265.27536 202.771088 
 Q 265.27536 204.47464 267.443936 204.47464 
 z
-" clip-path="url(#pe3ee3b9cab)" style="fill: #eaf2f8; stroke: #0072b2; stroke-width: 1.1; stroke-linejoin: miter"/>
+" clip-path="url(#p5432535387)" style="fill: #eaf2f8; stroke: #0072b2; stroke-width: 1.1; stroke-linejoin: miter"/>
    </g>
    <g id="patch_15">
     <path d="M 267.443936 269.42256 
@@ -229,7 +243,7 @@ Q 265.27536 211.92768 265.27536 213.631232
 L 265.27536 267.719008 
 Q 265.27536 269.42256 267.443936 269.42256 
 z
-" clip-path="url(#pe3ee3b9cab)" style="fill: #f5f8fa; stroke: #718096; stroke-width: 1.1; stroke-linejoin: miter"/>
+" clip-path="url(#p5432535387)" style="fill: #f5f8fa; stroke: #718096; stroke-width: 1.1; stroke-linejoin: miter"/>
    </g>
    <g id="patch_16">
     <path d="M 267.443936 321.59384 
@@ -242,7 +256,7 @@ Q 265.27536 285.39336 265.27536 287.096912
 L 265.27536 319.890288 
 Q 265.27536 321.59384 267.443936 321.59384 
 z
-" clip-path="url(#pe3ee3b9cab)" style="fill: #f5f8fa; stroke: #718096; stroke-width: 1.1; stroke-linejoin: miter"/>
+" clip-path="url(#p5432535387)" style="fill: #f5f8fa; stroke: #718096; stroke-width: 1.1; stroke-linejoin: miter"/>
    </g>
    <g id="patch_17">
     <path d="M 267.443936 374.82984 
@@ -255,57 +269,54 @@ Q 265.27536 334.37048 265.27536 336.074032
 L 265.27536 373.126288 
 Q 265.27536 374.82984 267.443936 374.82984 
 z
-" clip-path="url(#pe3ee3b9cab)" style="fill: #fff4e6; stroke: #e69f00; stroke-width: 1.1; stroke-linejoin: miter"/>
+" clip-path="url(#p5432535387)" style="fill: #fff4e6; stroke: #e69f00; stroke-width: 1.1; stroke-linejoin: miter"/>
    </g>
    <g id="text_11">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial'; fill: #18212b" transform="translate(341.657562 184.357701)">Downstream summaries</text>
-    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial'; fill: #18212b" transform="translate(352.48725 194.706724)">546,028 admissions</text>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial'; fill: #18212b" transform="translate(341.657562 183.756759)">Downstream summaries</text>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial'; fill: #18212b" transform="translate(352.48725 194.176416)">546,028 admissions</text>
    </g>
    <g id="text_12">
-    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Arial'; fill: #18212b" transform="translate(320.257172 232.612923)">Separate reference sampling frame</text>
-    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Arial'; fill: #18212b" transform="translate(362.758539 243.1518)">223,452 patients</text>
-    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Arial'; fill: #18212b" transform="translate(330.8185 253.672122)">900 representative encounters</text>
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Arial'; fill: #18212b" transform="translate(320.257172 233.201292)">Separate reference sampling frame</text>
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Arial'; fill: #18212b" transform="translate(362.758539 243.257932)">223,452 patients</text>
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Arial'; fill: #18212b" transform="translate(330.8185 253.189886)">900 representative encounters</text>
    </g>
    <g id="text_13">
-    <text style="font-weight: 700; font-size: 9.1px; font-family: 'Arial'; fill: #18212b" transform="translate(320.555445 300.869263)">900 sampled = 100 pilot + 800 formal</text>
-    <text style="font-weight: 700; font-size: 9.1px; font-family: 'Arial'; fill: #18212b" transform="translate(299.31832 310.946624)">800 formal = 560 development + 240 validation</text>
+    <text style="font-weight: 700; font-size: 9.1px; font-family: 'Arial'; fill: #18212b" transform="translate(320.555445 301.101565)">900 sampled = 100 pilot + 800 formal</text>
+    <text style="font-weight: 700; font-size: 9.1px; font-family: 'Arial'; fill: #18212b" transform="translate(299.31832 310.714322)">800 formal = 560 development + 240 validation</text>
    </g>
    <g id="text_14">
-    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Arial'; fill: #18212b" transform="translate(342.437445 347.433783)">240 validation → 86 strict</text>
-    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Arial'; fill: #18212b" transform="translate(335.448266 358.000121)">20 definitive AP + 66 non-AP</text>
-    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Arial'; fill: #18212b" transform="translate(331.622289 367.597162)">154 probable or indeterminate</text>
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Arial'; fill: #18212b" transform="translate(342.437445 347.147425)">240 validation → 86 strict</text>
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Arial'; fill: #18212b" transform="translate(335.447523 357.046098)">20 definitive AP + 66 non-AP</text>
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Arial'; fill: #18212b" transform="translate(331.622289 366.978051)">154 probable or indeterminate</text>
    </g>
   </g>
   <g id="text_15">
-   <text style="font-weight: 700; font-size: 12px; font-family: 'Arial'; text-anchor: middle" x="273.6" y="12.736328" transform="rotate(-0 273.6 12.736328)">TRACE-PHENO study design and sampling</text>
+   <text style="font-weight: 700; font-size: 18px; font-family: 'Arial'; text-anchor: start" x="8.208" y="43.044062" transform="rotate(-0 8.208 43.044062)">A</text>
   </g>
   <g id="text_16">
-   <text style="font-weight: 700; font-size: 18px; font-family: 'Arial'; text-anchor: start" x="8.208" y="43.264492" transform="rotate(-0 8.208 43.264492)">A</text>
+   <text style="font-weight: 700; font-size: 11px; font-family: 'Arial'; text-anchor: start" x="32.208" y="42.033594" transform="rotate(-0 32.208 42.033594)">Measurement pathway</text>
   </g>
   <g id="text_17">
-   <text style="font-weight: 700; font-size: 11px; font-family: 'Arial'; text-anchor: start" x="32.208" y="42.617002" transform="rotate(-0 32.208 42.617002)">Measurement pathway</text>
+   <text style="font-weight: 700; font-size: 18px; font-family: 'Arial'; text-anchor: start" x="8.208" y="149.964062" transform="rotate(-0 8.208 149.964062)">B</text>
   </g>
   <g id="text_18">
-   <text style="font-weight: 700; font-size: 18px; font-family: 'Arial'; text-anchor: start" x="8.208" y="150.184492" transform="rotate(-0 8.208 150.184492)">B</text>
+   <text style="font-weight: 700; font-size: 11px; font-family: 'Arial'; text-anchor: start" x="32.208" y="148.953594" transform="rotate(-0 32.208 148.953594)">Five database contexts</text>
   </g>
   <g id="text_19">
-   <text style="font-weight: 700; font-size: 11px; font-family: 'Arial'; text-anchor: start" x="32.208" y="150.630127" transform="rotate(-0 32.208 150.630127)">Five database contexts</text>
+   <text style="font-weight: 700; font-size: 18px; font-family: 'Arial'; text-anchor: start" x="259.92" y="149.964062" transform="rotate(-0 259.92 149.964062)">C</text>
   </g>
   <g id="text_20">
-   <text style="font-weight: 700; font-size: 18px; font-family: 'Arial'; text-anchor: start" x="259.92" y="150.184492" transform="rotate(-0 259.92 150.184492)">C</text>
-  </g>
-  <g id="text_21">
-   <text style="font-weight: 700; font-size: 11px; font-family: 'Arial'; text-anchor: start" x="283.92" y="149.676221" transform="rotate(-0 283.92 149.676221)">MIMIC sample flow</text>
+   <text style="font-weight: 700; font-size: 11px; font-family: 'Arial'; text-anchor: start" x="283.92" y="149.087656" transform="rotate(-0 283.92 149.087656)">MIMIC sample flow</text>
   </g>
  </g>
  <defs>
-  <clipPath id="pdb3bfddcd2">
+  <clipPath id="pe014cbf5f3">
    <rect x="12.208" y="58.16" width="522.784" height="67.144"/>
   </clipPath>
-  <clipPath id="pa5d2fc600b">
+  <clipPath id="p15127aad4d">
    <rect x="12.208" y="165.08" width="227.296" height="212.944"/>
   </clipPath>
-  <clipPath id="pe3ee3b9cab">
+  <clipPath id="p5432535387">
    <rect x="263.92" y="165.08" width="271.072" height="212.944"/>
   </clipPath>
  </defs>

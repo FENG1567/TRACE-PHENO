@@ -1,7 +1,7 @@
 [
   {
     "file": "source_data/revision/SAMPLING_DESIGN.csv",
-    "sha256": "1b60cbccf85ff2322c7e8c87c7886161c5c32b5ddb61870edb0e5d3b2f3c2a52",
+    "sha256": "c4fd810e6c890e101c7afb2648a2b19c5f4c7ece74eaf8a56e2c484531bd3148",
     "source_group": "revision",
     "columns": [
       "stratum",
@@ -18,7 +18,7 @@
   },
   {
     "file": "source_data/revision/BENCHMARK_METRICS.csv",
-    "sha256": "c204d1ed97b41e6bf071f4e35ac06e8ed7f047b0d99f5dcea8a3fd0ab64f21dd",
+    "sha256": "223986381d0a8f514ed2d12cd9fda190122e28e8920f313256a613a2d2383e69",
     "source_group": "revision",
     "columns": [
       "policy",
@@ -26,6 +26,14 @@
       "scale",
       "metric",
       "estimate",
+      "metric_denominator_n",
+      "metric_numerator_n",
+      "metric_denominator_weight",
+      "metric_denominator_weight_sq",
+      "metric_numerator_weight",
+      "metric_effective_n_kish",
+      "bootstrap_valid_draws",
+      "boundary_effective_n_kish",
       "ci_lower",
       "ci_upper",
       "bootstrap_ci_lower",
@@ -43,7 +51,7 @@
   },
   {
     "file": "source_data/revision/BOUNDARY_INTERVALS.csv",
-    "sha256": "fdffe04199da34629b8e927e9ffcc5eb18ded98be7c59ce7a3a30be1d5b9f678",
+    "sha256": "ab362c2395283ce36120b4e6e0dbf8132d7d40cf41b7d85f5fbab8cf9281faed",
     "source_group": "revision",
     "columns": [
       "policy",
@@ -51,6 +59,8 @@
       "metric",
       "scale",
       "estimate",
+      "success_weight",
+      "denominator_weight",
       "ci_lower",
       "ci_upper",
       "denominator_n",
@@ -60,7 +70,7 @@
   },
   {
     "file": "source_data/revision/TRANSPORT_COMPUTABILITY.csv",
-    "sha256": "cd7b45549d7080b0a372ee4cfee57120c56fdd1fcf14c35c7e0cd7060fa1a645",
+    "sha256": "fbccd9e2a5f2b93ff26af672ac8785f14d64dda3b235a9bdc68a5b8d9f7c0aef",
     "source_group": "revision",
     "columns": [
       "context",
@@ -74,7 +84,7 @@
   },
   {
     "file": "source_data/revision/P0_TO_P2_RETENTION.csv",
-    "sha256": "c10dd2c0658a9e039921f44ab95a9c7376d66636765326879c087dffe2be6b03",
+    "sha256": "e0dc866ea8e2a4230b57060746bd1200cbf944df28c2417e24c8843055419494",
     "source_group": "revision",
     "columns": [
       "context",
@@ -91,7 +101,7 @@
   },
   {
     "file": "source_data/revision/MIMIC_PAIRED_DOWNSTREAM_BOOTSTRAP.csv",
-    "sha256": "b3513d76e291e8813ca05f6061a29fb0efb035fd1ef50910fe128266ebf485e0",
+    "sha256": "bab52a47d94a0f2e8d000fa466fb75cf0d54990e750fd2edb0e35e4dc59bfb41",
     "source_group": "revision",
     "columns": [
       "comparison",
@@ -111,13 +121,14 @@
       "ci_upper",
       "ci_level",
       "ci_method",
-      "bootstrap_replicates",
+      "bootstrap_replicates_requested",
+      "bootstrap_valid_draws",
       "seed"
     ]
   },
   {
     "file": "source_data/revision/P3_RULE_CONCORDANCE.csv",
-    "sha256": "db1a66616c398457c1e5eb6cdb9542880835dd8324f6ba3d59d09e38b0412f70",
+    "sha256": "1fb19d9d54bd4184a4f36f444e8a61c8cd753654be1faf0628876eb2273cf745",
     "source_group": "revision",
     "columns": [
       "policy",
@@ -133,6 +144,7 @@
       "effective_n_kish",
       "bootstrap_ci_lower",
       "bootstrap_ci_upper",
+      "bootstrap_valid_draws",
       "ci_method",
       "ci_method_bootstrap",
       "degenerate_boundary",
@@ -141,7 +153,7 @@
   },
   {
     "file": "source_data/frozen/Figure_3_Label_Boundary.csv",
-    "sha256": "31919f30de3bd02702076542cda5c25864c44a8439311edddb51fe65f41d506c",
+    "sha256": "f9868e872935a950383a54c321cdc3e8415e157c66d0d90334ef5628488fd0a5",
     "source_group": "frozen",
     "columns": [
       "policy",
@@ -162,7 +174,7 @@
   },
   {
     "file": "source_data/frozen/Figure_5_Reportability.csv",
-    "sha256": "c43f0ebd228c55361bca5d1f5ca46651c84797d169c26b7d42b90a90802bbae8",
+    "sha256": "bc7844c3d3aeb4175c9a7012ed46ccb3e8f42482204d5208edaed3f850bf9a88",
     "source_group": "frozen",
     "columns": [
       "phenotype",
@@ -172,7 +184,7 @@
   },
   {
     "file": "source_data/frozen/Figure_5_Burden.csv",
-    "sha256": "44596f712e3c71e2c441b43f7fd7c449ab4e0b1b7d7c5db179106d1133cb33e0",
+    "sha256": "88e8576e2a52d99c146d9e806bdc3923a5daeb3644d34b922de4d2aa1208cdff",
     "source_group": "frozen",
     "columns": [
       "phenotype",
@@ -186,7 +198,7 @@
   },
   {
     "file": "source_data/frozen/Figure_5_Set_Decomposition.csv",
-    "sha256": "1184d0f1e1dcfd1a183bf86b481cede69a547bf96ac188f29ff49dba44f72cfa",
+    "sha256": "68c97c6f91e3a3c9cf877367551d33951ca9a63e4b00d5306da15b789abe95ae",
     "source_group": "frozen",
     "columns": [
       "comparison",
@@ -200,7 +212,7 @@
   },
   {
     "file": "source_data/legacy/fig2_reference_distribution.csv",
-    "sha256": "875658b474a71a17d37f369dd9d8e4e4b4a176aab5d3e358b5aaf74bec1a5e98",
+    "sha256": "38a405c7411ac4877d4d42c5f6f1bb9dd4549fbaa1dc5a8b09aaa6de7c48fdb3",
     "source_group": "legacy",
     "columns": [
       "label",
@@ -210,7 +222,7 @@
   },
   {
     "file": "source_data/legacy/fig4_capabilities.csv",
-    "sha256": "9f22301d8a26dca983cbbe53681779c16fd02c927fb42ca9cc3b66d5c083c093",
+    "sha256": "be25fdc37eea2659bc561671a384f4d9c3d766b7f5ee2215fdc1985fc83d9a36",
     "source_group": "legacy",
     "columns": [
       "database",
@@ -222,5 +234,11 @@
       "imaging",
       "time_anchor"
     ]
+  },
+  {
+    "file": "source_data/REFRESH_PROVENANCE.json",
+    "source_group": "provenance",
+    "columns": [],
+    "sha256": "c57b54e0ec26e8e1207a31ed87ad76219d831bc7990a6c2e0f5797ae995019c0"
   }
 ]

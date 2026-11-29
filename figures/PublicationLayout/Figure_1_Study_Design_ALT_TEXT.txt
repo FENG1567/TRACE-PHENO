@@ -1,0 +1,1 @@
+Study design linking available evidence, phenotype rules, selected cohorts, and observed outcomes. MIMIC includes 546,028 admissions; the separate reference sample contains 100 pilot and 800 formal encounters, with 560 development and 240 validation encounters. Strict validation includes 20 definitive AP and 66 non-AP encounters.

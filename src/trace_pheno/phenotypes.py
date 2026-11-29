@@ -10,12 +10,42 @@ from .numeric import parse_enzyme_result
 
 
 def normalize_icd(code: object) -> str:
-    return re.sub(r"[^A-Z0-9]", "", str(code or "").upper())
+    """Remove the periods and whitespace used as ICD display separators."""
+    return re.sub(r"[.\s]", "", str(code or "").upper())
 
 
-def is_ap_icd(code: object) -> bool:
+def _normalize_icd_version(version: object) -> str | None:
+    normalized = re.sub(r"[.\s-]", "", str(version or "").upper())
+    if normalized in {"9", "ICD9", "ICD9CM"}:
+        return "9"
+    if normalized in {"10", "ICD10", "ICD10CM"}:
+        return "10"
+    return None
+
+
+def _is_versioned_icd10_ap(normalized: str) -> bool:
+    return normalized.startswith("K85")
+
+
+def is_ap_icd(code: object, icd_version: object | None = None) -> bool:
+    """Match the supported AP code families, optionally requiring ICD version.
+
+    With an explicit version, only ICD-9-CM 577.0 or normalized ICD-10-CM
+    codes beginning K85 match; an unknown version or a code from
+    the other version is rejected. Omitting the version retains family-prefix
+    matching for the public synthetic fixtures.
+    Version labels may be 9/ICD9/ICD9CM or 10/ICD10/ICD10CM; spaces, periods,
+    and hyphens in the label are ignored.
+    """
     normalized = normalize_icd(code)
-    return normalized == "5770" or normalized.startswith("K85")
+    if icd_version is None:
+        return normalized == "5770" or normalized.startswith("K85")
+    version = _normalize_icd_version(icd_version)
+    if version == "9":
+        return normalized == "5770"
+    if version == "10":
+        return _is_versioned_icd10_ap(normalized)
+    return False
 
 
 def _present(value: object) -> bool:
@@ -56,9 +86,17 @@ class PhenotypeResult:
 
 
 def evaluate_ap_case(row: Mapping[str, object]) -> dict[str, PhenotypeResult]:
-    icd = is_ap_icd(row.get("icd_code"))
+    """Evaluate a pre-filtered row using the public synthetic-rule contract.
+
+    Raw clinical extraction, time-window selection, specimen matching, and
+    negation handling are performed by the credentialed extractor. ``P1``
+    interprets ``icd_position`` as a first-billed-position proxy; the legacy
+    ``primary``/``principal`` and ``1``/``01`` aliases remain for fixtures.
+    """
+    icd_version = row.get("icd_version") if "icd_version" in row else None
+    icd = is_ap_icd(row.get("icd_code"), icd_version)
     position = str(row.get("icd_position") or "").strip().lower()
-    primary = icd and position in {"primary", "principal", "1", "01"}
+    first_position = icd and position in {"primary", "principal", "1", "01"}
     enzyme = parse_enzyme_result(row.get("enzyme_value"), row.get("ref_upper"), row.get("enzyme_unit"))
     enzyme_positive = enzyme.multiple_uln is not None and enzyme.multiple_uln >= 3.0
     pain = pain_assertion(row)
@@ -74,7 +112,7 @@ def evaluate_ap_case(row: Mapping[str, object]) -> dict[str, PhenotypeResult]:
     base_evidence = {"icd": icd, **domains}
     return {
         "P0": PhenotypeResult("P0", icd, "computable", base_evidence),
-        "P1": PhenotypeResult("P1", primary, "computable", base_evidence),
+        "P1": PhenotypeResult("P1", first_position, "computable", base_evidence),
         "P2": PhenotypeResult(
             "P2",
             icd and enzyme_positive if enzyme.status == "computable" else None,

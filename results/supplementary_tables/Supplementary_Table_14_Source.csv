@@ -1,6 +1,25 @@
 ﻿comparison,set component,n,mortality pct,icu pct,los median days,source
-P0 vs P1,both/P1,1825,0.82,10.74,3.77,MIMIC_DOWNSTREAM.json decomposition.P0_vs_P1.both
-P0 vs P1,P0-only secondary-position,1441,7.49,31.92,5.94,MIMIC_DOWNSTREAM.json decomposition.P0_vs_P1.only_P0
-P0 vs P3,both,1291,2.79,22.93,4.99,MIMIC_DOWNSTREAM.json decomposition.P0_vs_P3.both
-P0 vs P3,P0-only,1975,4.41,18.23,4.0,MIMIC_DOWNSTREAM.json decomposition.P0_vs_P3.only_P0
-P0 vs P3,P3-only,21434,3.65,21.76,4.89,MIMIC_DOWNSTREAM.json decomposition.P0_vs_P3.only_P3
+P0 vs P1,both/P1,4445,1.05736782902,10.7086614173,3.69097222222,Reproducibility/aggregate_outputs/MIMIC_SET_DECOMPOSITION.csv; Reproducibility/aggregate_outputs/MIMIC_P0_SECONDARY_ONLY.csv
+P0 vs P1,neither,538547,2.14651646003,15.5685576189,2.80347222222,Reproducibility/aggregate_outputs/MIMIC_SET_DECOMPOSITION.csv; Reproducibility/aggregate_outputs/MIMIC_P0_SECONDARY_ONLY.csv
+P0 vs P1,P0-only secondary-position,3036,6.02766798419,30.3689064559,5.67048611111,Reproducibility/aggregate_outputs/MIMIC_SET_DECOMPOSITION.csv; Reproducibility/aggregate_outputs/MIMIC_P0_SECONDARY_ONLY.csv
+P0 vs P1,P1-only,0,,,,Reproducibility/aggregate_outputs/MIMIC_SET_DECOMPOSITION.csv; Reproducibility/aggregate_outputs/MIMIC_P0_SECONDARY_ONLY.csv
+P0 vs P2,both,2266,3.75110326567,25.1103265666,4.65208333333,Reproducibility/aggregate_outputs/MIMIC_SET_DECOMPOSITION.csv; Reproducibility/aggregate_outputs/MIMIC_P0_SECONDARY_ONLY.csv
+P0 vs P2,neither,538547,2.14651646003,15.5685576189,2.80347222222,Reproducibility/aggregate_outputs/MIMIC_SET_DECOMPOSITION.csv; Reproducibility/aggregate_outputs/MIMIC_P0_SECONDARY_ONLY.csv
+P0 vs P2,only_P0,5215,2.78044103547,15.8964525407,3.98333333333,Reproducibility/aggregate_outputs/MIMIC_SET_DECOMPOSITION.csv; Reproducibility/aggregate_outputs/MIMIC_P0_SECONDARY_ONLY.csv
+P0 vs P2,only_P2,0,,,,Reproducibility/aggregate_outputs/MIMIC_SET_DECOMPOSITION.csv; Reproducibility/aggregate_outputs/MIMIC_P0_SECONDARY_ONLY.csv
+P0 vs P3,both,3605,2.66296809986,21.0818307906,4.82847222222,Reproducibility/aggregate_outputs/MIMIC_SET_DECOMPOSITION.csv; Reproducibility/aggregate_outputs/MIMIC_P0_SECONDARY_ONLY.csv
+P0 vs P3,neither,532677,2.12211152349,15.4938170786,2.78958333333,Reproducibility/aggregate_outputs/MIMIC_SET_DECOMPOSITION.csv; Reproducibility/aggregate_outputs/MIMIC_P0_SECONDARY_ONLY.csv
+P0 vs P3,P0-only,3876,3.45717234262,16.4602683179,3.73506944444,Reproducibility/aggregate_outputs/MIMIC_SET_DECOMPOSITION.csv; Reproducibility/aggregate_outputs/MIMIC_P0_SECONDARY_ONLY.csv
+P0 vs P3,P3-only,5870,4.36115843271,22.3509369676,4.97673611111,Reproducibility/aggregate_outputs/MIMIC_SET_DECOMPOSITION.csv; Reproducibility/aggregate_outputs/MIMIC_P0_SECONDARY_ONLY.csv
+P1 vs P2,both,1277,1.72278778387,19.1072826938,4.00902777778,Reproducibility/aggregate_outputs/MIMIC_SET_DECOMPOSITION.csv; Reproducibility/aggregate_outputs/MIMIC_P0_SECONDARY_ONLY.csv
+P1 vs P2,neither,540594,2.16058631801,15.620040178,2.80902777778,Reproducibility/aggregate_outputs/MIMIC_SET_DECOMPOSITION.csv; Reproducibility/aggregate_outputs/MIMIC_P0_SECONDARY_ONLY.csv
+P1 vs P2,only_P1,3168,0.789141414141,7.32323232323,3.52638888889,Reproducibility/aggregate_outputs/MIMIC_SET_DECOMPOSITION.csv; Reproducibility/aggregate_outputs/MIMIC_P0_SECONDARY_ONLY.csv
+P1 vs P2,only_P2,989,6.37007077856,32.8614762386,5.41805555556,Reproducibility/aggregate_outputs/MIMIC_SET_DECOMPOSITION.csv; Reproducibility/aggregate_outputs/MIMIC_P0_SECONDARY_ONLY.csv
+P1 vs P3,both,2317,1.51057401813,14.8036253776,4.21736111111,Reproducibility/aggregate_outputs/MIMIC_SET_DECOMPOSITION.csv; Reproducibility/aggregate_outputs/MIMIC_P0_SECONDARY_ONLY.csv
+P1 vs P3,neither,534425,2.13799878374,15.5376339056,2.79375,Reproducibility/aggregate_outputs/MIMIC_SET_DECOMPOSITION.csv; Reproducibility/aggregate_outputs/MIMIC_P0_SECONDARY_ONLY.csv
+P1 vs P3,only_P1,2128,0.563909774436,6.25,2.98506944444,Reproducibility/aggregate_outputs/MIMIC_SET_DECOMPOSITION.csv; Reproducibility/aggregate_outputs/MIMIC_P0_SECONDARY_ONLY.csv
+P1 vs P3,only_P3,7158,4.42861134395,24.1547918413,5.17395833333,Reproducibility/aggregate_outputs/MIMIC_SET_DECOMPOSITION.csv; Reproducibility/aggregate_outputs/MIMIC_P0_SECONDARY_ONLY.csv
+P2 vs P3,both,1681,3.27186198691,25.4610350982,4.7125,Reproducibility/aggregate_outputs/MIMIC_SET_DECOMPOSITION.csv; Reproducibility/aggregate_outputs/MIMIC_P0_SECONDARY_ONLY.csv
+P2 vs P3,neither,535968,2.1284852827,15.4914099349,2.79305555556,Reproducibility/aggregate_outputs/MIMIC_SET_DECOMPOSITION.csv; Reproducibility/aggregate_outputs/MIMIC_P0_SECONDARY_ONLY.csv
+P2 vs P3,only_P2,585,5.12820512821,24.1025641026,4.21180555556,Reproducibility/aggregate_outputs/MIMIC_SET_DECOMPOSITION.csv; Reproducibility/aggregate_outputs/MIMIC_P0_SECONDARY_ONLY.csv
+P2 vs P3,only_P3,7794,3.81062355658,21.0931485758,4.95590277778,Reproducibility/aggregate_outputs/MIMIC_SET_DECOMPOSITION.csv; Reproducibility/aggregate_outputs/MIMIC_P0_SECONDARY_ONLY.csv

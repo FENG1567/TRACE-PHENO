@@ -1,1 +1,1 @@
-Three panels show the three Atlanta findings, the four reference-label groups among 900 encounters, and the difference between full-hospitalization and early-window evidence.
+Revised Atlanta clinical domains and reference-label distribution: 66 definitive AP, 222 probable AP, 278 non-AP, and 334 indeterminate encounters. In the first 24 hours, 869 of 900 encounters remain indeterminate, compared with 334 using full-hospitalization evidence.

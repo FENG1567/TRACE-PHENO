@@ -1,4 +1,4 @@
-﻿split,policy,eligible n,positive n,negative n,definitive AP n,probable AP n,non AP n,indeterminate n
+split,policy,eligible n,positive n,negative n,definitive AP n,probable AP n,non AP n,indeterminate n
 development,strict,218,39,179,39,144,179,198
 development,probable_positive,362,183,179,39,144,179,198
 development,probable_negative,362,39,323,39,144,179,198

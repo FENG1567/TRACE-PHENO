@@ -1,0 +1,1 @@
+P3 agreement with the reference clinical domains and two-of-three structure is 0.998 under strict labels and 0.548 when probable AP is positive. P3 and P4 have equivalent two-of-three rules on complete binary-domain inputs.

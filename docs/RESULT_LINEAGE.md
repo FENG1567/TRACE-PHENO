@@ -4,6 +4,6 @@ The released clinical aggregates are in `data/aggregate/revision/`. The registry
 
 Tables 1–4 follow the current manuscript order for phenotype definitions, database capabilities, conditional agreement, and downstream consequences. Table 5 contains the concise narrative summary. Supplementary source tables are numbered 01–14. Their values are copied from the revision package, and main-table cells were read from the actual final English DOCX using WPS.
 
-Contrast intervals preserve repeated patient draws. Zero-width boundary intervals use the method recorded in the current aggregate CSVs. P0 ICU use is 656/3,266 (20.1%), consistent with the preserved disjoint cohort summaries.
+Contrast intervals preserve repeated patient draws. Zero-width boundary intervals use the method recorded in the current aggregate CSVs. P0 ICU use is 1,398/7,481 (18.69%), consistent with the disjoint cohort summaries.
 
 The registry schema describes CSV strings as returned by `csv.DictReader`. Estimate and interval fields use numeric strings; empty intervals are allowed for summaries without confidence intervals. A contrast denominator retains both cohort sizes as `B=...; A=...`. The validator checks actual registry rows against this schema.

@@ -1,1 +1,1 @@
-Three panels show the evidence-to-cohort pathway, five database contexts, and the MIMIC reference-sampling flow. The 900 sampled encounters include 100 pilot and 800 formal encounters; 86 validation encounters have strict adjudicable labels.
+Study design linking available evidence, phenotype rules, selected cohorts, and observed outcomes. MIMIC includes 546,028 admissions; the separate reference sample contains 100 pilot and 800 formal encounters, with 560 development and 240 validation encounters. Strict validation includes 20 definitive AP and 66 non-AP encounters.

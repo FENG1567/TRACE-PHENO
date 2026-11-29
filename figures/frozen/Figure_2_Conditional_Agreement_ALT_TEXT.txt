@@ -1,1 +1,1 @@
-Two panels show design-weighted P0–P2 sensitivity and specificity under the strict reference policy and sensitivity under the five reference-label policies.
+Design-weighted conditional sensitivity and specificity of P0, P1, and P2 in the strict reference subset, with 95% confidence intervals. Sensitivities are 0.822, 0.436, and 0.593. A third panel compares sensitivity under alternative policies for probable and indeterminate labels.

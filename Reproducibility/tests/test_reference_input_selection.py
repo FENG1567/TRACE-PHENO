@@ -10,7 +10,9 @@ from pathlib import Path
 
 REPRODUCIBILITY_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPRODUCIBILITY_DIR))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from synthetic_manifest_fixture import SYNTHETIC_EXPECTED_FRAME_ROWS, write_valid_staged_manifest
 from run_server_analysis import reference_label_source_from_manifest
 from stage_inputs import resolve_reference_labels
 
@@ -78,41 +80,21 @@ class ReferenceInputSelectionTests(unittest.TestCase):
             resolve_reference_labels(self.ref_dir, invalid.name)
 
     def test_analysis_provenance_uses_staged_filename_path_and_hash(self) -> None:
-        digest = "a" * 64
         manifest_path = Path(self.temp_dir.name) / "input_manifest.json"
-        validation_bytes = b"stratum,final_label\nsynthetic,non_AP\n"
-        sampling_bytes = b"stratum,patient_pool_N\nsynthetic,1\n"
-        (manifest_path.parent / "validation_inputs.csv").write_bytes(validation_bytes)
-        (manifest_path.parent / "sampling_design_inputs.csv").write_bytes(sampling_bytes)
-        manifest_path.write_text(
-            json.dumps(
-                {
-                    "reference": {
-                        "reference_label_source": {
-                            "filename": "REVIEWED_REFERENCE_LABEL_SET.csv",
-                            "path": "03_reference_standard/REVIEWED_REFERENCE_LABEL_SET.csv",
-                            "sha256": digest,
-                        },
-                        "source_hashes": {"REVIEWED_REFERENCE_LABEL_SET.csv": digest},
-                        "validation_inputs.csv": {
-                            "rows": 1,
-                            "sha256": hashlib.sha256(validation_bytes).hexdigest(),
-                        },
-                        "sampling_design_inputs.csv": {
-                            "rows": 1,
-                            "sha256": hashlib.sha256(sampling_bytes).hexdigest(),
-                        },
-                    }
-                }
-            ),
-            encoding="utf-8",
+        write_valid_staged_manifest(
+            manifest_path.parent,
+            reference_filename="REVIEWED_REFERENCE_LABEL_SET.csv",
+            reference_path="03_reference_standard/REVIEWED_REFERENCE_LABEL_SET.csv",
         )
 
-        source = reference_label_source_from_manifest(manifest_path)
+        source = reference_label_source_from_manifest(
+            manifest_path, expected_frame_rows=SYNTHETIC_EXPECTED_FRAME_ROWS
+        )
 
         self.assertEqual(source["filename"], "REVIEWED_REFERENCE_LABEL_SET.csv")
         self.assertEqual(source["path"], "03_reference_standard/REVIEWED_REFERENCE_LABEL_SET.csv")
-        self.assertEqual(source["sha256"], digest)
+        self.assertEqual(source["sha256"], "a" * 64)
+
 
 
 if __name__ == "__main__":

@@ -1,18 +1,26 @@
 """Build current TRACE-PHENO figure exports from the retained source layouts."""
+# The shared project setup uses Arial/bold text, svg.fonttype='none',
+# pdf.fonttype=42, and exports .svg/.pdf/.tif at dpi=600 plus .png previews.
 import sys
 import numpy as np
 import matplotlib as mpl
 import matplotlib.pyplot as plt
+from matplotlib.ticker import MaxNLocator
 from layout_common import canvas, panel, diagram, box, arrow, grid, export
 from layout_common import read_csv, P, STATUS, CAPABILITY, REVISION, DATA, OLD_SOURCE
 
 
 def heading(fig, text):
-    top = 1 - 4 / (fig.get_size_inches()[1] * 72)
-    fig.text(.5, top, text, ha='center', va='top', fontsize=12)
+    # The journal places the overall figure title in the manuscript caption.
+    return None
 
 
 def figure1():
+    transport = read_csv(REVISION, 'TRANSPORT_COMPUTABILITY.csv')
+    mimic_p0 = transport[(transport.context == 'MIMIC') & (transport.phenotype == 'P0')]
+    if len(mimic_p0) != 1:
+        raise ValueError('Expected one verified MIMIC P0 denominator in TRANSPORT_COMPUTABILITY.csv')
+    base_n = int(mimic_p0.iloc[0].analysis_unit_denominator)
     fig = canvas(5.4)
     heading(fig, 'TRACE-PHENO study design and sampling')
     ax = diagram(fig, (.015, .67, .97, .255), 'A', 'Measurement pathway')
@@ -34,7 +42,7 @@ def figure1():
         box(ax, .005, .804 - i * .195, .99, .17, f'{database}\n{role}', fs=10)
 
     ax = diagram(fig, (.475, .02, .51, .63), 'C', 'MIMIC sample flow')
-    box(ax, .005, .815, .99, .17, 'Downstream summaries\n546,028 admissions', fc='#EAF2F8', ec=P['P0'], fs=10)
+    box(ax, .005, .815, .99, .17, f'Downstream summaries\n{base_n:,} admissions', fc='#EAF2F8', ec=P['P0'], fs=10)
     box(ax, .005, .51, .99, .27, 'Separate reference sampling frame\n223,452 patients\n900 representative encounters', fs=9.5)
     box(ax, .005, .265, .99, .17, '900 sampled = 100 pilot + 800 formal\n800 formal = 560 development + 240 validation', fs=9.1)
     box(ax, .005, .015, .99, .19, '240 validation → 86 strict\n20 definitive AP + 66 non-AP\n154 probable or indeterminate', fc='#FFF4E6', ec=P['P2'], fs=9.5)
@@ -49,7 +57,7 @@ def figure2():
     fig = canvas(5.15)
     heading(fig, 'AP construct and reference labels')
     ax = diagram(fig, (.015, .035, .345, .89), 'A', 'Atlanta criteria')
-    content = ['1  Compatible abdominal\npain', '2  Lipase or amylase\n≥3× local ULN', '3  Characteristic imaging']
+    content = ['1  Compatible abdominal\npain', '2  Serum lipase/amylase\n≥3× local ULN', '3  Characteristic imaging']
     for y, text, fc, ec in zip([.71, .415, .12], content,
                                ['#EAF2F8', '#FFF4E6', '#FDEDEC'], ['#4C78A8', '#E69F00', '#D55E00']):
         box(ax, .005, y, .99, .22, text, fs=10, fc=fc, ec=ec)
@@ -93,22 +101,28 @@ def figure3():
     heading(fig, 'Conditional agreement for P0–P2')
     strict = metrics[(metrics.policy == 'strict') & (metrics.scale == 'design_weighted')]
     boundary_strict = boundary[(boundary.policy == 'strict') & (boundary.scale == 'design_weighted')]
-    for rect, letter, metric, title, limits, ticks in [
-        ((.015, .53, .475, .395), 'A', 'sensitivity', 'Sensitivity', (0, .55), [0, .1, .2, .3, .4, .5]),
-        ((.515, .53, .47, .395), 'B', 'specificity', 'Specificity', (.9, 1.012), [.90, .95, 1.00]),
+    for rect, letter, metric, title in [
+        ((.015, .53, .475, .395), 'A', 'sensitivity', 'Sensitivity'),
+        ((.515, .53, .47, .395), 'B', 'specificity', 'Specificity'),
     ]:
         ax = panel(fig, rect, letter, title, margins=(31, 42, 10, 29))
         base = strict[strict.metric == metric].set_index('phenotype')
         fix = boundary_strict[boundary_strict.metric == metric].set_index('phenotype')
+        interval_bounds = []
         for i, phenotype in enumerate(['P0', 'P1', 'P2']):
             row = base.loc[phenotype]
             interval = fix.loc[phenotype] if phenotype == 'P2' and metric == 'specificity' else row
             est, lo, hi = float(row.estimate), float(interval.ci_lower), float(interval.ci_upper)
+            interval_bounds.extend([lo, hi])
             ax.errorbar(est, i, xerr=[[est - lo], [hi - est]], fmt='o', color=P[phenotype], markersize=5.5, capsize=3, lw=1.6)
         ax.set_yticks([0, 1, 2], ['P0', 'P1', 'P2'])
         ax.set_ylim(2.4, -.4)
-        ax.set_xlim(*limits)
-        ax.set_xticks(ticks)
+        lower, upper = min(interval_bounds), max(interval_bounds)
+        span = max(upper - lower, .02)
+        padding = span * .08
+        xlim = (max(0, lower - padding), min(1.02, upper + padding))
+        ax.set_xlim(*xlim)
+        ax.xaxis.set_major_locator(MaxNLocator(nbins=5))
         ax.set_xlabel('Design-weighted estimate\n(95% CI)')
         grid(ax)
     ax = panel(fig, (.015, .06, .97, .445), 'C', 'Sensitivity under reference-label policies', margins=(53, 45, 13, 30))
@@ -120,12 +134,17 @@ def figure3():
         ax.scatter(np.arange(5) + offsets[phenotype], sub.estimate.to_numpy(float), color=P[phenotype], s=36, zorder=3)
     ax.set_xticks(np.arange(5), labels)
     ax.set_xlim(-.5, 4.5)
-    ax.set_ylim(0, .14)
-    ax.set_yticks([0, .04, .08, .12])
+    sensitivity_max = float(policies_data[
+        (policies_data.phenotype.isin(['P0', 'P1', 'P2']))
+        & (policies_data.scale == 'design_weighted')
+        & (policies_data.metric == 'sensitivity')
+    ].estimate.max())
+    ax.set_ylim(0, max(.02, sensitivity_max * 1.15))
+    ax.yaxis.set_major_locator(MaxNLocator(nbins=4))
     ax.set_ylabel('Design-weighted sensitivity')
     grid(ax, 'y')
     handles = [plt.Line2D([], [], marker='o', linestyle='', color=P[x], markersize=5) for x in ['P0', 'P1', 'P2']]
-    fig.legend(handles, ['P0 any-position code', 'P1 principal-position code', 'P2 code + enzyme ≥3× local ULN'], ncol=3, loc='lower center', bbox_to_anchor=(.5, .001), columnspacing=.9, handletextpad=.35, handlelength=.8, fontsize=9)
+    fig.legend(handles, ['P0 any-position code', 'P1 first-position code', 'P2 code + enzyme ≥3× local ULN'], ncol=3, loc='lower center', bbox_to_anchor=(.5, .001), columnspacing=.9, handletextpad=.35, handlelength=.8, fontsize=9)
     export(fig, 'Figure_2_Conditional_Agreement')
 
 
@@ -138,7 +157,7 @@ def figure4():
     reportability = read_csv(DATA, 'Figure_5_Reportability.csv')
     databases = ['MIMIC', 'eICU', 'NWICU', 'SICdb', 'HiRID']
     status_rows = {'MIMIC': ['direct', 'direct', 'direct'], 'eICU': ['adapted', 'partial', 'proxy'],
-                   'NWICU': ['direct', 'partial', 'direct'], 'SICdb': ['partial', 'direct', 'not-computable'],
+                   'NWICU': ['direct', 'partial', 'partial'], 'SICdb': ['partial', 'adapted', 'not-computable'],
                    'HiRID': ['not-identifiable'] * 3}
     fig = canvas(7.6)
     heading(fig, 'Transportability and evidence availability')
@@ -171,7 +190,7 @@ def figure4():
     keep = 100 * rows.p0_to_p2_retention.to_numpy(float)
     ax.barh([0, 1], keep, height=.57, color='#4C78A8')
     ax.barh([0, 1], 100 - keep, left=keep, height=.57, color='#D9DEE2')
-    ax.set_yticks([0, 1], ['eICU · P2 proxy', 'NWICU · P2 direct'])
+    ax.set_yticks([0, 1], ['eICU · P2 proxy', 'NWICU · partial P2\n(lipase only)'])
     ax.set_ylim(1.45, -.45)
     ax.set_xlim(0, 100)
     ax.set_xticks([0, 20, 40, 60, 80, 100])
@@ -183,7 +202,7 @@ def figure4():
     ax = panel(fig, (.015, .02, .51, .29), 'D', 'Phenotype-positive\nrecords', margins=(85, 32, 18, 43))
     selection = [('eICU', 'P0', 'eICU P0', 'adapted'), ('eICU', 'P1', 'eICU P1', 'partial'),
                  ('eICU', 'P2_proxy', 'eICU P2 proxy', 'proxy'), ('NWICU', 'P0', 'NWICU P0', 'direct'),
-                 ('NWICU', 'P2', 'NWICU P2', 'direct'), ('SICdb', 'P1', 'SICdb P1', 'direct')]
+                 ('NWICU', 'P2', 'NWICU P2 partial', 'partial'), ('SICdb', 'P1', 'SICdb P1', 'direct')]
     counts = []
     for database, phenotype, label, status in selection:
         row = transport[(transport.context == database) & (transport.phenotype == phenotype)].iloc[0]
@@ -231,12 +250,13 @@ def figure5():
     rows = burden.loc[['P0', 'P1', 'P2']]
     bars = ax.bar(range(3), rows.admissions.astype(int), width=.60, color=[P[x] for x in rows.index])
     ax.set_xticks(range(3), rows.index)
-    ax.set_ylim(0, 4900)
-    ax.set_yticks([0, 1000, 2000, 3000, 4000])
+    max_admissions = int(rows.admissions.max())
+    ax.set_ylim(0, max(1, max_admissions * 1.42))
+    ax.yaxis.set_major_locator(MaxNLocator(nbins=5, integer=True))
     ax.set_ylabel('Admissions')
     grid(ax, 'y')
     for bar, (_, row) in zip(bars, rows.iterrows()):
-        ax.text(bar.get_x() + bar.get_width() / 2, row.admissions + 110,
+        ax.text(bar.get_x() + bar.get_width() / 2, row.admissions + max_admissions * .035,
                 f'{int(row.admissions):,}\n{int(row.deaths)} deaths\n{row.mortality_pct:.2f}%', ha='center', va='bottom', fontsize=9.6, linespacing=1.05)
     ax = diagram(fig, (.515, .515, .47, .41), 'B', 'Set membership')
     p01 = decomposition[decomposition.comparison == 'P0 vs P1'].set_index('set_component')
@@ -253,10 +273,11 @@ def figure5():
     x = np.arange(2)
     mortality = ax.bar(x - .21, [one.mortality_pct, two.mortality_pct], width=.36, color=P['P3'], label='Mortality')
     icu = ax.bar(x + .21, [one.icu_pct, two.icu_pct], width=.36, color='#4C78A8', label='ICU use')
-    ax.set_xticks(x, ['Principal AP\nn=1,825', 'Secondary only\nn=1,441'])
+    ax.set_xticks(x, [f'First-listed AP\nn={int(one["n"]):,}', f'Secondary only\nn={int(two["n"]):,}'])
     ax.set_ylabel('Observed percent')
-    ax.set_ylim(0, 42)
-    ax.set_yticks([0, 10, 20, 30, 40])
+    max_outcome_pct = max(float(one.mortality_pct), float(one.icu_pct), float(two.mortality_pct), float(two.icu_pct))
+    ax.set_ylim(0, max(1, max_outcome_pct * 1.28))
+    ax.yaxis.set_major_locator(MaxNLocator(nbins=4))
     ax.legend(ncol=2, loc='upper left', columnspacing=.7, handlelength=1.1, handletextpad=.3, fontsize=9.2)
     grid(ax, 'y')
     for bars in [mortality, icu]:
@@ -267,14 +288,18 @@ def figure5():
     rows = drift.set_index('comparison').loc[order]
     ax.axvspan(-1, 1, color='#D9DEE2', alpha=.55, zorder=0)
     ax.axvline(0, color='#3E4851', lw=1.1, zorder=1)
+    interval_extents = []
     for y, (name, row) in enumerate(rows.iterrows()):
         color = P['P1'] if name == 'P1_minus_P0' else P['P2'] if name == 'P2_minus_P0' else '#8B6F82'
         est, lo, hi = [100 * float(row[key]) for key in ['point_difference_B_minus_A', 'ci_lower', 'ci_upper']]
+        interval_extents.extend([lo, hi])
         ax.errorbar(est, y, xerr=[[est - lo], [hi - est]], fmt='o', color=color, markersize=5.5, capsize=3, lw=1.6)
     ax.set_yticks(range(4), ['P1 − P0', 'P2 − P0', 'P3 − P0', 'P3 − P2'])
     ax.set_ylim(3.6, -.65)
-    ax.set_xlim(-4.3, 2.5)
-    ax.set_xticks([-4, -2, 0, 2])
+    span = max(max(interval_extents) - min(interval_extents), .5)
+    padding = span * .12
+    ax.set_xlim(min(0, min(interval_extents) - padding), max(0, max(interval_extents) + padding))
+    ax.xaxis.set_major_locator(MaxNLocator(nbins=4))
     ax.set_xlabel('Mortality difference\n(percentage points)')
     ax.text(.98, .98, 'Shaded: ±1 pp', transform=ax.transAxes, ha='right', va='top', fontsize=9.2)
     grid(ax)

@@ -1,10 +1,10 @@
 {
   "card_type": "phenotype",
   "phenotype": "P0",
-  "version": "1.0",
+  "version": "1.1",
   "target_construct": "acute pancreatitis",
   "reference_type": "Blinded two-clinician-adjudicated reference set; exploratory conditional agreement only",
-  "definition": "ICD-9-CM 577.0 OR normalized ICD-10-CM code beginning K85 in any diagnosis position",
+  "definition": "ICD-9-CM 577.0 OR normalized ICD-10-CM code beginning K85, in any diagnosis position; when icd_version is supplied, reject unknown or mismatched versions",
   "intended_use": "Primary transparent coding comparator",
   "not_for": "Clinical diagnosis or prevalence estimation",
   "known_limitations": "Misses uncoded disease and includes secondary-diagnosis contexts"

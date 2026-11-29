@@ -41,7 +41,7 @@ The layouts prefer Arial, followed by Liberation Sans and DejaVu Sans. Install a
 | `configs`, `schemas` | Definitions, database releases and input contracts |
 | `manifests` | Asset inventory and checksums |
 
-The clinical comparison contains P0–P2. P3 is reported separately as rule concordance; P5 is retained as a specification. The principal-position versus any-position mortality contrast uses paired patient-cluster bootstrap intervals that preserve draw multiplicity. P0 ICU use is 656/3,266, or 20.1% at manuscript precision.
+The clinical comparison contains P0–P2. P3 is reported separately as rule concordance; P5 is retained as a specification. The first-billed-position versus any-position mortality contrast uses paired patient-cluster bootstrap intervals that preserve draw multiplicity. P0 ICU use is 1,398/7,481, or 18.69% at manuscript precision.
 
 The synthetic AP examples illustrate rule and numeric-boundary behavior. They are not the clinical text extractor and do not reproduce the original admission-relative evidence extraction. The AKI example is synthetic software reuse. The reference labels were established through two clinicians' independent review and third-clinician adjudication.
 

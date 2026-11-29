@@ -1,1 +1,1 @@
-Two panels show how eligible reference labels and conditional-agreement estimates change across reference-label policies.
+Sensitivity and specificity of P0 to P2 under five reference-label policies. Confidence intervals show the uncertainty in each conditional estimate; changing uncertain labels to positive markedly changes sensitivity.

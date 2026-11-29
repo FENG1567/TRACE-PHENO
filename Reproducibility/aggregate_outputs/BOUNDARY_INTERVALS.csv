@@ -1,0 +1,121 @@
+policy,phenotype,metric,scale,estimate,success_weight,denominator_weight,ci_lower,ci_upper,denominator_n,effective_n_kish,ci_method
+strict,P0,sensitivity,design_weighted,0.8218217821782179,6225.3,7575.0,0.43384506466400263,0.965231591079093,20,6.2683727247873735,Kish effective-n Wilson score interval
+strict,P0,sensitivity,unweighted_sample,0.95,19,20,0.7512672372279722,0.9987349105020502,20,,Clopper-Pearson exact interval
+strict,P0,specificity,design_weighted,0.9962003686209548,66751.89999999997,67006.49999999996,0.9292159851880073,0.9998090638834998,66,56.31199553692913,Kish effective-n Wilson score interval
+strict,P0,specificity,unweighted_sample,0.8787878787878788,58,66,0.7750598442768422,0.9461891381581342,66,,Clopper-Pearson exact interval
+strict,P0,ppv,design_weighted,0.9607092702047872,6225.3,6479.9,0.553258985462439,0.9979328585238256,27,5.719146651041947,Kish effective-n Wilson score interval
+strict,P0,ppv,unweighted_sample,0.7037037037037037,19,27,0.4981863336299986,0.8624734460594208,27,,Clopper-Pearson exact interval
+strict,P0,npv,design_weighted,0.9801810823827928,66751.89999999997,68101.59999999996,0.9034105014286341,0.9961907020833464,59,56.87502151116958,Kish effective-n Wilson score interval
+strict,P0,npv,unweighted_sample,0.9830508474576272,58,59,0.9091440671133507,0.9995709766672765,59,,Clopper-Pearson exact interval
+strict,P1,sensitivity,design_weighted,0.43636963696369635,3305.5,7575.0,0.1538892004452328,0.7672056604669945,20,6.2683727247873735,Kish effective-n Wilson score interval
+strict,P1,sensitivity,unweighted_sample,0.65,13,20,0.40781146546717184,0.8460907952154588,20,,Clopper-Pearson exact interval
+strict,P1,specificity,design_weighted,0.9984593534458099,66903.26666666662,67006.49999999996,0.9332878041626531,0.9999666925684667,66,56.31199553692913,Kish effective-n Wilson score interval
+strict,P1,specificity,unweighted_sample,0.9545454545454546,63,66,0.8728574940886829,0.9905262614362937,66,,Clopper-Pearson exact interval
+strict,P1,ppv,design_weighted,0.9697150456670122,3305.5,3408.7333333333336,0.42446785113063606,0.9992811661910794,16,3.1566301002392776,Kish effective-n Wilson score interval
+strict,P1,ppv,unweighted_sample,0.8125,13,16,0.5435434537683883,0.9595262660940541,16,,Clopper-Pearson exact interval
+strict,P1,npv,design_weighted,0.9400121675753317,66903.26666666662,71172.76666666663,0.8489972611035083,0.9776154227014074,70,59.45142128156354,Kish effective-n Wilson score interval
+strict,P1,npv,unweighted_sample,0.9,63,70,0.8047543474583375,0.9588402984164153,70,,Clopper-Pearson exact interval
+strict,P2,sensitivity,design_weighted,0.5927260726072606,4489.9,7575.0,0.2525870093534116,0.8623984049520891,20,6.2683727247873735,Kish effective-n Wilson score interval
+strict,P2,sensitivity,unweighted_sample,0.55,11,20,0.31527813304054847,0.7694221032240758,20,,Clopper-Pearson exact interval
+strict,P2,specificity,design_weighted,1.0,67006.49999999996,67006.49999999996,0.9361390154278432,1.0,66,56.31199553692913,Kish effective-n Wilson score interval
+strict,P2,specificity,unweighted_sample,1.0,66,66,0.945641152829878,1.0,66,,Clopper-Pearson exact interval
+strict,P2,ppv,design_weighted,1.0,4489.9,4489.9,0.4887512212338937,1.0,11,3.672415011856531,Kish effective-n Wilson score interval
+strict,P2,ppv,unweighted_sample,1.0,11,11,0.7150858470818455,1.0,11,,Clopper-Pearson exact interval
+strict,P2,npv,design_weighted,0.9559847399688407,67006.49999999996,70091.59999999996,0.8701468498654569,0.9859938461967878,75,58.90920418365983,Kish effective-n Wilson score interval
+strict,P2,npv,unweighted_sample,0.88,66,75,0.7843868764834109,0.94363371577468,75,,Clopper-Pearson exact interval
+probable_positive,P0,sensitivity,design_weighted,0.09984385126289104,6886.499999999999,68972.69999999994,0.04412266133113149,0.21044162819927717,77,52.1818272882455,Kish effective-n Wilson score interval
+probable_positive,P0,sensitivity,unweighted_sample,0.4025974025974026,31,77,0.29233609844031083,0.5205862189829489,77,,Clopper-Pearson exact interval
+probable_positive,P0,specificity,design_weighted,0.9962003686209548,66751.89999999997,67006.49999999996,0.9292159851880073,0.9998090638834998,66,56.31199553692913,Kish effective-n Wilson score interval
+probable_positive,P0,specificity,unweighted_sample,0.8787878787878788,58,66,0.7750598442768422,0.9461891381581342,66,,Clopper-Pearson exact interval
+probable_positive,P0,ppv,design_weighted,0.964347229418437,6886.499999999999,7141.0999999999985,0.598960068980998,0.9979627502207546,39,6.911544433448418,Kish effective-n Wilson score interval
+probable_positive,P0,ppv,unweighted_sample,0.7948717948717948,31,39,0.6353557593048811,0.9070360727170044,39,,Clopper-Pearson exact interval
+probable_positive,P0,npv,design_weighted,0.5181068333047438,66751.89999999997,128838.1000000001,0.422031034272967,0.6128621877621351,104,101.51192876199833,Kish effective-n Wilson score interval
+probable_positive,P0,npv,unweighted_sample,0.5576923076923077,58,104,0.4569722043865908,0.6550412354355003,104,,Clopper-Pearson exact interval
+probable_positive,P1,sensitivity,design_weighted,0.05112022582848002,3525.9000000000005,68972.69999999994,0.016527957050282857,0.14727093887820009,77,52.1818272882455,Kish effective-n Wilson score interval
+probable_positive,P1,sensitivity,unweighted_sample,0.22077922077922077,17,77,0.1341889426358377,0.32978574712030434,77,,Clopper-Pearson exact interval
+probable_positive,P1,specificity,design_weighted,0.9984593534458099,66903.26666666662,67006.49999999996,0.9332878041626531,0.9999666925684667,66,56.31199553692913,Kish effective-n Wilson score interval
+probable_positive,P1,specificity,unweighted_sample,0.9545454545454546,63,66,0.8728574940886829,0.9905262614362937,66,,Clopper-Pearson exact interval
+probable_positive,P1,ppv,design_weighted,0.9715542737476348,3525.9000000000005,3629.133333333334,0.4547503673836031,0.9992855576221906,20,3.566260364662004,Kish effective-n Wilson score interval
+probable_positive,P1,ppv,unweighted_sample,0.85,17,20,0.621073173454686,0.9679290628145363,20,,Clopper-Pearson exact interval
+probable_positive,P1,npv,design_weighted,0.5055023269097956,66903.26666666662,132350.06666666677,0.41127612829709875,0.5993392702560603,123,104.7606029353784,Kish effective-n Wilson score interval
+probable_positive,P1,npv,unweighted_sample,0.5121951219512195,63,123,0.42045187599758943,0.6033375756772701,123,,Clopper-Pearson exact interval
+probable_positive,P2,sensitivity,design_weighted,0.06988997095952462,4820.5,68972.69999999994,0.02639490909610552,0.1723694330494378,77,52.1818272882455,Kish effective-n Wilson score interval
+probable_positive,P2,sensitivity,unweighted_sample,0.22077922077922077,17,77,0.1341889426358377,0.32978574712030434,77,,Clopper-Pearson exact interval
+probable_positive,P2,specificity,design_weighted,1.0,67006.49999999996,67006.49999999996,0.9361390154278432,1.0,66,56.31199553692913,Kish effective-n Wilson score interval
+probable_positive,P2,specificity,unweighted_sample,1.0,66,66,0.945641152829878,1.0,66,,Clopper-Pearson exact interval
+probable_positive,P2,ppv,design_weighted,1.0,4820.5,4820.5,0.5234275352038487,1.0,17,4.219138684319655,Kish effective-n Wilson score interval
+probable_positive,P2,ppv,unweighted_sample,1.0,17,17,0.8049356770309067,1.0,17,,Clopper-Pearson exact interval
+probable_positive,P2,npv,design_weighted,0.5108810929050067,67006.49999999996,131158.7000000001,0.41615213115708094,0.604834940653307,126,104.01176106419831,Kish effective-n Wilson score interval
+probable_positive,P2,npv,unweighted_sample,0.5238095238095238,66,126,0.4329857588174657,0.6134886064247096,126,,Clopper-Pearson exact interval
+probable_negative,P0,sensitivity,design_weighted,0.8218217821782179,6225.3,7575.0,0.43384506466400263,0.965231591079093,20,6.2683727247873735,Kish effective-n Wilson score interval
+probable_negative,P0,sensitivity,unweighted_sample,0.95,19,20,0.7512672372279722,0.9987349105020502,20,,Clopper-Pearson exact interval
+probable_negative,P0,specificity,design_weighted,0.9928678345412377,127488.4000000001,128404.2000000001,0.9509364979633118,0.9990008774082272,123,101.93629169015877,Kish effective-n Wilson score interval
+probable_negative,P0,specificity,unweighted_sample,0.8373983739837398,103,123,0.7601058957550731,0.8977576678009214,123,,Clopper-Pearson exact interval
+probable_negative,P0,ppv,design_weighted,0.8717564520872136,6225.3,7141.0999999999985,0.49899613898461637,0.9789003474750267,39,6.911544433448418,Kish effective-n Wilson score interval
+probable_negative,P0,ppv,unweighted_sample,0.48717948717948717,19,39,0.32418078096560754,0.6521977906426591,39,,Clopper-Pearson exact interval
+probable_negative,P0,npv,design_weighted,0.9895240615935814,127488.4000000001,128838.1000000001,0.9452820005260198,0.9980674789345767,104,101.51192876199833,Kish effective-n Wilson score interval
+probable_negative,P0,npv,unweighted_sample,0.9903846153846154,103,104,0.9475893002967718,0.9997565891678374,104,,Clopper-Pearson exact interval
+probable_negative,P1,sensitivity,design_weighted,0.43636963696369635,3305.5,7575.0,0.1538892004452328,0.7672056604669945,20,6.2683727247873735,Kish effective-n Wilson score interval
+probable_negative,P1,sensitivity,unweighted_sample,0.65,13,20,0.40781146546717184,0.8460907952154588,20,,Clopper-Pearson exact interval
+probable_negative,P1,specificity,design_weighted,0.9974795736172699,128080.56666666675,128404.2000000001,0.9589751135112745,0.9998507772121783,123,101.93629169015877,Kish effective-n Wilson score interval
+probable_negative,P1,specificity,unweighted_sample,0.943089430894309,116,123,0.88625582684577,0.9768155564861852,123,,Clopper-Pearson exact interval
+probable_negative,P1,ppv,design_weighted,0.9108235207671251,3305.5,3629.133333333334,0.40196312023928765,0.9935982131003915,20,3.566260364662004,Kish effective-n Wilson score interval
+probable_negative,P1,ppv,unweighted_sample,0.65,13,20,0.40781146546717184,0.8460907952154588,20,,Clopper-Pearson exact interval
+probable_negative,P1,npv,design_weighted,0.967740854934716,128080.56666666675,132350.06666666677,0.914074701878552,0.9883172635802493,123,104.7606029353784,Kish effective-n Wilson score interval
+probable_negative,P1,npv,unweighted_sample,0.943089430894309,116,123,0.88625582684577,0.9768155564861852,123,,Clopper-Pearson exact interval
+probable_negative,P2,sensitivity,design_weighted,0.5927260726072606,4489.9,7575.0,0.2525870093534116,0.8623984049520891,20,6.2683727247873735,Kish effective-n Wilson score interval
+probable_negative,P2,sensitivity,unweighted_sample,0.55,11,20,0.31527813304054847,0.7694221032240758,20,,Clopper-Pearson exact interval
+probable_negative,P2,specificity,design_weighted,0.9974253178634344,128073.6000000001,128404.2000000001,0.9588766635671068,0.9998446563875004,123,101.93629169015877,Kish effective-n Wilson score interval
+probable_negative,P2,specificity,unweighted_sample,0.9512195121951219,117,123,0.896848109840565,0.9818905878470316,123,,Clopper-Pearson exact interval
+probable_negative,P2,ppv,design_weighted,0.9314179027071879,4489.9,4820.5,0.4561589733378569,0.9954730455758174,17,4.219138684319655,Kish effective-n Wilson score interval
+probable_negative,P2,ppv,unweighted_sample,0.6470588235294118,11,17,0.3832836634434029,0.857902516889779,17,,Clopper-Pearson exact interval
+probable_negative,P2,npv,design_weighted,0.9764781139184819,128073.6000000001,131158.7000000001,0.9262491377943635,0.9927652002124526,126,104.01176106419831,Kish effective-n Wilson score interval
+probable_negative,P2,npv,unweighted_sample,0.9285714285714286,117,126,0.868735909364436,0.9668197168059672,126,,Clopper-Pearson exact interval
+all_uncertain_positive,P0,sensitivity,design_weighted,0.04806274389483875,7519.199999999998,156445.50000000006,0.02205999119470691,0.10153347572605803,174,122.5674299133597,Kish effective-n Wilson score interval
+all_uncertain_positive,P0,sensitivity,unweighted_sample,0.3218390804597701,56,174,0.25313661344862687,0.3967337455035849,174,,Clopper-Pearson exact interval
+all_uncertain_positive,P0,specificity,design_weighted,0.9962003686209548,66751.89999999997,67006.49999999996,0.9292159851880073,0.9998090638834998,66,56.31199553692913,Kish effective-n Wilson score interval
+all_uncertain_positive,P0,specificity,unweighted_sample,0.8787878787878788,58,66,0.7750598442768422,0.9461891381581342,66,,Clopper-Pearson exact interval
+all_uncertain_positive,P0,ppv,design_weighted,0.9672489644704007,7519.199999999998,7773.799999999997,0.6376880952248217,0.9979861656164078,64,8.171764010282754,Kish effective-n Wilson score interval
+all_uncertain_positive,P0,ppv,unweighted_sample,0.875,56,64,0.7684736940339959,0.944457208820398,64,,Clopper-Pearson exact interval
+all_uncertain_positive,P0,npv,design_weighted,0.3094976682854359,66751.89999999997,215678.20000000022,0.2450329574878009,0.38233330983084685,176,171.00334269009193,Kish effective-n Wilson score interval
+all_uncertain_positive,P0,npv,unweighted_sample,0.32954545454545453,58,176,0.2606762972643115,0.40426881818265975,176,,Clopper-Pearson exact interval
+all_uncertain_positive,P1,sensitivity,design_weighted,0.02438357127561994,3814.7000000000007,156445.50000000006,0.0083111968656643,0.06936310472617412,174,122.5674299133597,Kish effective-n Wilson score interval
+all_uncertain_positive,P1,sensitivity,unweighted_sample,0.16666666666666666,29,174,0.11455110207108597,0.23051023327756087,174,,Clopper-Pearson exact interval
+all_uncertain_positive,P1,specificity,design_weighted,0.9984593534458099,66903.26666666662,67006.49999999996,0.9332878041626531,0.9999666925684667,66,56.31199553692913,Kish effective-n Wilson score interval
+all_uncertain_positive,P1,specificity,unweighted_sample,0.9545454545454546,63,66,0.8728574940886829,0.9905262614362937,66,,Clopper-Pearson exact interval
+all_uncertain_positive,P1,ppv,design_weighted,0.9736510745461044,3814.7000000000007,3917.9333333333334,0.4925705306532991,0.9992895995468549,32,4.14863002825606,Kish effective-n Wilson score interval
+all_uncertain_positive,P1,ppv,unweighted_sample,0.90625,29,32,0.7497730493162054,0.9802328198267152,32,,Clopper-Pearson exact interval
+all_uncertain_positive,P1,npv,design_weighted,0.304751183643176,66903.26666666662,219534.0666666668,0.24131958036657006,0.3765800431575147,208,174.79791256200303,Kish effective-n Wilson score interval
+all_uncertain_positive,P1,npv,unweighted_sample,0.30288461538461536,63,208,0.24125372317532282,0.3702346362179032,208,,Clopper-Pearson exact interval
+all_uncertain_positive,P2,sensitivity,design_weighted,0.030812647215803575,4820.5,156445.50000000006,0.011741967688049665,0.07839973746373863,174,122.5674299133597,Kish effective-n Wilson score interval
+all_uncertain_positive,P2,sensitivity,unweighted_sample,0.09770114942528736,17,174,0.05795074024338517,0.15181804221712336,174,,Clopper-Pearson exact interval
+all_uncertain_positive,P2,specificity,design_weighted,1.0,67006.49999999996,67006.49999999996,0.9361390154278432,1.0,66,56.31199553692913,Kish effective-n Wilson score interval
+all_uncertain_positive,P2,specificity,unweighted_sample,1.0,66,66,0.945641152829878,1.0,66,,Clopper-Pearson exact interval
+all_uncertain_positive,P2,ppv,design_weighted,1.0,4820.5,4820.5,0.5234275352038487,1.0,17,4.219138684319655,Kish effective-n Wilson score interval
+all_uncertain_positive,P2,ppv,unweighted_sample,1.0,17,17,0.8049356770309067,1.0,17,,Clopper-Pearson exact interval
+all_uncertain_positive,P2,npv,design_weighted,0.3064814539533412,67006.49999999996,218631.50000000015,0.24285953719799272,0.3784397600552817,223,174.50758289788772,Kish effective-n Wilson score interval
+all_uncertain_positive,P2,npv,unweighted_sample,0.29596412556053814,66,223,0.23688724622932109,0.36055823423111033,223,,Clopper-Pearson exact interval
+all_uncertain_negative,P0,sensitivity,design_weighted,0.8218217821782179,6225.3,7575.0,0.43384506466400263,0.965231591079093,20,6.2683727247873735,Kish effective-n Wilson score interval
+all_uncertain_negative,P0,sensitivity,unweighted_sample,0.95,19,20,0.7512672372279722,0.9987349105020502,20,,Clopper-Pearson exact interval
+all_uncertain_negative,P0,specificity,design_weighted,0.9928269338558532,214328.50000000023,215877.0000000002,0.9656388749900953,0.9985352168898565,220,172.43359981725055,Kish effective-n Wilson score interval
+all_uncertain_negative,P0,specificity,unweighted_sample,0.7954545454545454,175,220,0.7360449408792391,0.8467162997062118,220,,Clopper-Pearson exact interval
+all_uncertain_negative,P0,ppv,design_weighted,0.8008052689804217,6225.3,7773.799999999997,0.4591367631639076,0.9500972460179145,64,8.171764010282754,Kish effective-n Wilson score interval
+all_uncertain_negative,P0,ppv,unweighted_sample,0.296875,19,64,0.189117370236726,0.42417079913545613,64,,Clopper-Pearson exact interval
+all_uncertain_negative,P0,npv,design_weighted,0.993742065725697,214328.50000000023,215678.20000000022,0.9669472289983311,0.9988412066457991,176,171.00334269009193,Kish effective-n Wilson score interval
+all_uncertain_negative,P0,npv,unweighted_sample,0.9943181818181818,175,176,0.968751040815585,0.9998561591643562,176,,Clopper-Pearson exact interval
+all_uncertain_negative,P1,sensitivity,design_weighted,0.43636963696369635,3305.5,7575.0,0.1538892004452328,0.7672056604669945,20,6.2683727247873735,Kish effective-n Wilson score interval
+all_uncertain_negative,P1,sensitivity,unweighted_sample,0.65,13,20,0.40781146546717184,0.8460907952154588,20,,Clopper-Pearson exact interval
+all_uncertain_negative,P1,specificity,design_weighted,0.9971630450055665,215264.56666666688,215877.0000000002,0.9729483585732863,0.9997089669590051,220,172.43359981725055,Kish effective-n Wilson score interval
+all_uncertain_negative,P1,specificity,unweighted_sample,0.9136363636363637,201,220,0.8684181192022324,0.9472017612508308,220,,Clopper-Pearson exact interval
+all_uncertain_negative,P1,ppv,design_weighted,0.8436845956201399,3305.5,3917.9333333333334,0.37727031473272926,0.97962690145432,32,4.14863002825606,Kish effective-n Wilson score interval
+all_uncertain_negative,P1,ppv,unweighted_sample,0.40625,13,32,0.23698410055174315,0.5935507534235236,32,,Clopper-Pearson exact interval
+all_uncertain_negative,P1,npv,design_weighted,0.9805519932973201,215264.56666666688,219534.0666666668,0.9474835782927682,0.9929528401262158,208,174.79791256200303,Kish effective-n Wilson score interval
+all_uncertain_negative,P1,npv,unweighted_sample,0.9663461538461539,201,208,0.9318922767616133,0.9863643359404474,208,,Clopper-Pearson exact interval
+all_uncertain_negative,P2,sensitivity,design_weighted,0.5927260726072606,4489.9,7575.0,0.2525870093534116,0.8623984049520891,20,6.2683727247873735,Kish effective-n Wilson score interval
+all_uncertain_negative,P2,sensitivity,unweighted_sample,0.55,11,20,0.31527813304054847,0.7694221032240758,20,,Clopper-Pearson exact interval
+all_uncertain_negative,P2,specificity,design_weighted,0.998468572381495,215546.4000000002,215877.0000000002,0.9753043765922498,0.999907102509251,220,172.43359981725055,Kish effective-n Wilson score interval
+all_uncertain_negative,P2,specificity,unweighted_sample,0.9727272727272728,214,220,0.9415868978941668,0.9899270137771194,220,,Clopper-Pearson exact interval
+all_uncertain_negative,P2,ppv,design_weighted,0.9314179027071879,4489.9,4820.5,0.4561589733378569,0.9954730455758174,17,4.219138684319655,Kish effective-n Wilson score interval
+all_uncertain_negative,P2,ppv,unweighted_sample,0.6470588235294118,11,17,0.3832836634434029,0.857902516889779,17,,Clopper-Pearson exact interval
+all_uncertain_negative,P2,npv,design_weighted,0.9858890416065391,215546.4000000002,218631.50000000015,0.955195406815492,0.9956515547411744,223,174.50758289788772,Kish effective-n Wilson score interval
+all_uncertain_negative,P2,npv,unweighted_sample,0.9596412556053812,214,223,0.924771522116976,0.9813819948846237,223,,Clopper-Pearson exact interval

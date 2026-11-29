@@ -41,7 +41,7 @@ def validate_lineage(root=ROOT, registry_path=None):
     main=read(tables/'Table_4_Downstream_Consequences.csv')
     icu=next(k for k in main[0] if 'icu' in k.lower())
     main_p0=next(r for r in main if list(r.values())[0]=='P0')
-    if not same(main_p0[icu],burden['P0']['icu_pct']):errors.append('P0 main-table ICU summary differs from aggregate')
+    if not same(main_p0[icu],round(float(burden['P0']['icu_pct']),2)):errors.append('P0 main-table ICU summary differs from aggregate')
     for obsolete in ('data/aggregate/benchmark','data/aggregate/figure_source'):
         if (root/obsolete).exists():errors.append('Obsolete result directory: '+obsolete)
     return errors

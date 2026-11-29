@@ -1,0 +1,144 @@
+{
+  "completion_status": "COMPLETE",
+  "frame_provenance": {
+    "extraction_completion_status": "COMPLETE",
+    "rows": 546028,
+    "sha256": "472ce439db0a103b79c83d054c3185c728d35e0c99b8863f9770d0a6d08792d1",
+    "summary_sha256": "95f21a2a7eac5710d7e1b5579cd2f5932cde811506db95948fd6a2a5fd66f2f7",
+    "source_integrity_status": "verified: corrected-frame hash matches COMPLETE extraction, reference staging, and downstream staging"
+  },
+  "runtime": {
+    "python": "3.12.3",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    }
+  },
+  "reference_analysis": {
+    "validation_records": 240,
+    "strict_validation_n": 86,
+    "strict_positive_n": 20,
+    "strict_negative_n": 66,
+    "boundary_policy_validation_n": 143,
+    "boundary_positive_counts": {
+      "probable_positive": 77,
+      "probable_negative": 20
+    },
+    "all_uncertain_policy_validation_n": 240,
+    "all_uncertain_positive_counts": {
+      "all_uncertain_positive": 174,
+      "all_uncertain_negative": 20
+    },
+    "policy_counts": {
+      "strict": {
+        "eligible_n": 86,
+        "positive_n": 20,
+        "negative_n": 66
+      },
+      "probable_positive": {
+        "eligible_n": 143,
+        "positive_n": 77,
+        "negative_n": 66
+      },
+      "probable_negative": {
+        "eligible_n": 143,
+        "positive_n": 20,
+        "negative_n": 123
+      },
+      "all_uncertain_positive": {
+        "eligible_n": 240,
+        "positive_n": 174,
+        "negative_n": 66
+      },
+      "all_uncertain_negative": {
+        "eligible_n": 240,
+        "positive_n": 20,
+        "negative_n": 220
+      }
+    },
+    "seed": 20260816,
+    "bootstrap_replicates": 5000,
+    "primary_phenotypes": [
+      "P0",
+      "P1",
+      "P2"
+    ],
+    "P3_reporting": "rule concordance, label-policy calibration table, and Supplementary Table 6 sensitivity variants"
+  },
+  "transport_contexts": [
+    "MIMIC",
+    "eICU",
+    "NWICU",
+    "SICdb",
+    "HiRID"
+  ],
+  "transport_rows": 26,
+  "retention_rows": 2,
+  "downstream_analysis": {
+    "base_admissions": 546028,
+    "patient_clusters": 223452,
+    "phenotype_death_totals_recomputed": {
+      "P0": {
+        "n": 7481,
+        "deaths": 230
+      },
+      "P1": {
+        "n": 4445,
+        "deaths": 47
+      },
+      "P2": {
+        "n": 2266,
+        "deaths": 85
+      },
+      "P3": {
+        "n": 9475,
+        "deaths": 352
+      }
+    },
+    "P1_nested_in_P0_admission_level": true,
+    "P2_nested_in_P0_admission_level": true,
+    "P0_secondary_only_admissions": {
+      "admissions": 3036,
+      "deaths": 183,
+      "mortality": 0.06027667984189723,
+      "icu_admissions": 922,
+      "icu_use": 0.30368906455862976,
+      "los_n": 3036,
+      "los_median_days": 5.670486111111111
+    },
+    "P0_only_patient_clusters": 2203,
+    "interval_P1_minus_P0": [
+      -0.024109199339539204,
+      -0.016570709544780658
+    ],
+    "point_difference_P1_minus_P0": -0.02017087457705001,
+    "bootstrap_median_P1_minus_P0": -0.02017182892652534,
+    "bootstrap_replicates": 2000,
+    "bootstrap_valid_draws_P1_minus_P0": 2000
+  },
+  "reference_provenance": {
+    "source_artifact_filename": "AI_ASSISTED_REFERENCE_SET.csv",
+    "source_artifact_path": "03_reference_standard/AI_ASSISTED_REFERENCE_SET.csv",
+    "source_artifact_sha256": "814bf4fa58516d5454bac9505a6d1f71f9f52f34573366c30d33965cc20b6340",
+    "adjudication_design": "Two clinicians independently applied the frozen label manual; a third clinician adjudicated disagreements and ambiguous cases.",
+    "label_policies": [
+      "strict",
+      "probable_positive",
+      "probable_negative",
+      "all_uncertain_positive",
+      "all_uncertain_negative"
+    ],
+    "primary_policy": "strict"
+  },
+  "limitations": [
+    "eICU P2 uses strict lipase >180 U/L or amylase >330 U/L on any ICU-associated labtime; it is a fixed-threshold proxy and does not use the MIMIC -24/+48-hour window.",
+    "NWICU P2 is a partial, lipase-only rule using row-specific reference limits; unit/reference pairing remains a caveat.",
+    "Transport yields describe operational execution, not clinical accuracy or disease prevalence.",
+    "P3 is reported only as rule concordance; it is excluded from the clinical performance table.",
+    "No patient or hospital identifiers are present in the staged inputs or aggregate outputs."
+  ]
+}

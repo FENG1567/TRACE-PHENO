@@ -1,0 +1,7 @@
+{
+  "frame_sha256": "472ce439db0a103b79c83d054c3185c728d35e0c99b8863f9770d0a6d08792d1",
+  "frame_rows": 546028,
+  "analysis_summary_sha256": "7b9ae3c4bd69b870c184aac3c0eeec1561c8fb14a86987b122d8005a51fbc0c2",
+  "contains_patient_level_data": false,
+  "source": "verified corrected extraction and final aggregate analysis"
+}

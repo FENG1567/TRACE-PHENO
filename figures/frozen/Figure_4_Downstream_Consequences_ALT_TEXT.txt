@@ -1,1 +1,1 @@
-Four panels show phenotype-positive cohort sizes, principal versus secondary diagnosis membership, mortality and ICU use in those diagnosis-position groups, and four descriptive mortality contrasts with paired patient-cluster confidence intervals.
+MIMIC cohort sizes, overlap, and observed outcomes by phenotype. P0 includes 7,481 admissions with 3.07% mortality and first-listed P1 includes 4,445 with 1.06% mortality. The 3,036 secondary-only admissions have 6.03% mortality. The paired P1 minus P0 mortality difference is -2.02 percentage points (95% CI -2.41 to -1.66).

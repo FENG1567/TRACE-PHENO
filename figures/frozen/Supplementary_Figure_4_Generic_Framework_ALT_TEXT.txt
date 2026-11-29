@@ -1,1 +1,1 @@
-Two panels show the application workflow and distinguish the clinical acute-pancreatitis application from the synthetic acute-kidney-injury software example.
+The workflow connects clinical definitions, source evidence and mappings, phenotype rules, and cohort and outcome summaries. Acute pancreatitis is the empirical clinical application; acute kidney injury is a synthetic example of interface reuse.

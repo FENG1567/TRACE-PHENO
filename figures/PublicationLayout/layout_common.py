@@ -11,6 +11,10 @@ from matplotlib.patches import FancyBboxPatch
 from data_and_prior_layout import P, STATUS, CAPABILITY, REVISION, DATA, OLD_SOURCE, read_csv
 
 OUT = Path(__file__).resolve().parent
+font_directory = os.environ.get("TRACE_PHENO_FONT_DIR")
+if font_directory:
+    for font_path in sorted(Path(font_directory).glob("*.ttf")):
+        font_manager.fontManager.addfont(str(font_path))
 FONT_FAMILY = os.environ.get("TRACE_PHENO_FONT_FAMILY", "")
 if not FONT_FAMILY:
     for candidate in ("Arial", "Liberation Sans", "DejaVu Sans"):

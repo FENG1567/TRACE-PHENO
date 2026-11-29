@@ -1,7 +1,7 @@
-﻿phenotype,shared pain rule,shared enzyme rule,shared imaging rule,shared threshold,shared time window,interpretation
-P0,No,No,No,No,No,Low; source diagnosis context may be visible
-P1,No,No,No,No,No,Low; source diagnosis context may be visible
-P2,No,Yes,No,Yes,Yes,Partial circularity
-P3,Yes,Yes,Yes,Yes,Yes,Constructive circularity; rule-concordance only
-P4,Yes,Yes,Yes,Yes,Yes,Same as P3 and logically equivalent
-P5,Yes,Yes,Yes,Yes,Yes,Feature-level circularity plus small development set
+phenotype,pain domain overlap,enzyme domain overlap,imaging domain overlap,enzyme feature threshold,time rules,interpretation
+P0,No,No,No,Not used,Diagnosis record,No clinical-domain rule shared; source diagnosis context may remain visible
+P1,No,No,No,Not used,Diagnosis record,No clinical-domain rule shared; source diagnosis context may remain visible
+P2,No,Yes,No,3x ULN,Specified separately,"Enzyme-domain overlap; computational item, ULN and timing rules are specified separately"
+P3,Yes,Yes,Yes,3x ULN,Specified separately,Clinical-domain and two-of-three overlap; operational rule concordance
+P4,Yes,Yes,Yes,3x ULN,Specified separately,Same domain structure; equivalent to P3 for complete binary inputs
+P5,Yes,Yes,Yes,3x ULN,Specified separately,Domain-derived features; specification only because the development set was small

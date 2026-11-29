@@ -1,0 +1,1 @@
+Database capability and implementation categories. SICdb provides an adapted principal-code implementation, NWICU a partial lipase-only P2, and eICU a fixed-threshold P2 proxy. Enzyme requirements retain 484 of 667 eICU records and 343 of 580 NWICU records. No target database directly implements complete P3.

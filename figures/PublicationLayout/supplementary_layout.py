@@ -1,9 +1,12 @@
 """Compact layouts for current Supplementary Figures 2–3 and the graphical abstract."""
+# The shared project setup uses Arial/bold text, svg.fonttype='none',
+# pdf.fonttype=42, and exports .svg/.pdf/.tif at dpi=600 plus .png previews.
 from __future__ import annotations
 
 import matplotlib as mpl
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.ticker import MaxNLocator
 
 from layout_common import (
     DATA,
@@ -91,14 +94,7 @@ def supplementary_figure1() -> None:
         by_metric[metric] = data
 
     fig = canvas(6.8)
-    fig.text(
-        0.04,
-        0.985,
-        "Supplementary Figure 2 | Conditional sensitivity and specificity across label policies",
-        fontsize=10.5,
-        ha="left",
-        va="top",
-    )
+    # Overall title is provided in the manuscript caption.
 
     offsets = {"P0": -0.18, "P1": 0.0, "P2": 0.18}
     axes = []
@@ -142,14 +138,19 @@ def supplementary_figure1() -> None:
 
         ax.set_yticks(np.arange(len(POLICIES)), POLICY_LABELS)
         ax.invert_yaxis()
+        interval_values = np.concatenate([
+            data["ci_lower"].to_numpy(float),
+            data["ci_upper"].to_numpy(float),
+        ])
+        lower, upper = float(interval_values.min()), float(interval_values.max())
+        padding = max((upper - lower) * .08, .005)
         if metric == "sensitivity":
-            ax.set_xlim(0.0, 0.40)
-            ax.set_xticks([0.0, 0.1, 0.2, 0.3, 0.4], ["0.00", "0.10", "0.20", "0.30", "0.40"])
+            ax.set_xlim(max(0.0, lower - padding), min(1.02, upper + padding))
             ax.set_xlabel("Design-weighted sensitivity (95% CI)")
         else:
-            ax.set_xlim(0.92, 1.01)
-            ax.set_xticks([0.92, 0.94, 0.96, 0.98, 1.00], ["0.92", "0.94", "0.96", "0.98", "1.00"])
+            ax.set_xlim(max(0.0, lower - padding), min(1.02, upper + padding))
             ax.set_xlabel("Design-weighted specificity (95% CI)")
+        ax.xaxis.set_major_locator(MaxNLocator(nbins=5))
         grid(ax, axis="x")
         axes.append(ax)
 
@@ -177,14 +178,7 @@ def supplementary_figure2() -> None:
     data = data.set_index("policy").loc[POLICIES]
 
     fig = canvas(5.8)
-    fig.text(
-        0.04,
-        0.985,
-        "Supplementary Figure 3 | P3 calibration across label policies and P3/P4 equivalence",
-        fontsize=10.5,
-        ha="left",
-        va="top",
-    )
+    # Overall title is provided in the manuscript caption.
 
     ax = panel(
         fig,
@@ -305,7 +299,7 @@ def graphical_abstract() -> None:
         0.67,
         0.94,
         0.27,
-        "At least 2 of 3 findings\nTypical pain · enzymes ≥3× ULN\nCharacteristic imaging\nULN: upper limit of normal",
+        "At least 2 of 3 findings\nTypical pain\nSerum lipase/amylase ≥3× local ULN\nCharacteristic imaging\nULN: upper limit of normal",
         fc="#EAF2F8",
         ec="#4C78A8",
         fs=9.3,
@@ -327,7 +321,7 @@ def graphical_abstract() -> None:
         0.08,
         0.94,
         0.26,
-        "P0 any-position code · P1 principal code\nP2 P0 + enzyme ≥3× local ULN",
+        "P0 any-position code · P1 first-position code\nP2 P0 + enzyme ≥3× local ULN",
         fc="#FFF4E6",
         ec="#E69F00",
         fs=9.5,
@@ -356,7 +350,7 @@ def graphical_abstract() -> None:
         0.67,
         0.46,
         0.27,
-        f"P1 principal position\n{int(p1.admissions):,} admissions\n{int(p1.deaths)} deaths\n{p1.mortality_pct:.2f}% mortality",
+        f"P1 first position\n{int(p1.admissions):,} admissions\n{int(p1.deaths)} deaths\n{p1.mortality_pct:.2f}% mortality",
         fc="#F7F9FB",
         ec=P["P1"],
         fs=9.2,

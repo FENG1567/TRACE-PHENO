@@ -7,14 +7,25 @@ import os
 import hashlib
 import json
 import secrets
+from datetime import datetime
 from collections import Counter, defaultdict
 from pathlib import Path
 
 
 PROJECT = None
 OUT = Path(__file__).resolve().parent / "inputs"
+CORRECTED_FRAME: Path | None = None
+CORRECTED_SUMMARY: dict[str, object] | None = None
 SEED_REFERENCE = 20260816
 SEED_DOWNSTREAM = 20260815
+PRODUCTION_EXPECTED_FRAME_ROWS = 546_028
+APPROVED_EXTERNAL_CONTEXT_COUNTS = {
+    "eICU": {"base_n": 200859, "P0": 667, "P2_proxy": 484},
+    "NWICU": {"base_n": 61843, "P0": 580, "P2": 343},
+}
+CORRECTED_FRAME_SHA256: str | None = None
+CORRECTED_SUMMARY_SHA256: str | None = None
+CORRECTED_EXPECTED_N: int | None = None
 
 
 def sha256(path: Path) -> str:
@@ -105,7 +116,66 @@ def resolve_reference_labels(ref_dir: Path, requested_path: str | Path | None = 
     )
 
 
-def make_reference_inputs(labels_path: Path) -> dict[str, dict[str, object]]:
+def corrected_flags_by_hadm(
+    frame_path: Path,
+    summary_path: Path,
+    expected_n: int = PRODUCTION_EXPECTED_FRAME_ROWS,
+) -> dict[str, dict[str, str]]:
+    """Load only corrected extraction flags after COMPLETE/status/hash validation."""
+    global CORRECTED_SUMMARY, CORRECTED_FRAME_SHA256, CORRECTED_SUMMARY_SHA256, CORRECTED_EXPECTED_N
+    if type(expected_n) is not int or expected_n <= 0:
+        raise ValueError("expected_n must be a positive integer")
+    summary = json.loads(summary_path.read_text(encoding="utf-8"))
+    if summary.get("completion_status") != "COMPLETE" or summary.get("pending_stages") != []:
+        raise ValueError("corrected extraction is not COMPLETE or still has pending stages")
+    if summary.get("output_file") != "corrected_frame.csv":
+        raise ValueError("corrected extraction summary does not identify corrected_frame.csv")
+    actual_hash = sha256(frame_path)
+    summary_hash = sha256(summary_path)
+    if summary.get("output_frame_sha256") != actual_hash:
+        raise ValueError("corrected frame SHA-256 does not match its COMPLETE extraction summary")
+    required = {
+        "hadm_id", "subject_id", "admittime", "dischtime", "deathtime", "n_icustays",
+        "icd_ap_any", "icd_ap_primary", "enz_any", "enz_full_ge3", "text_pain_pos",
+        "text_pain_neg", "img_pos", "img_neg", "stratum",
+    }
+    rows: dict[str, dict[str, str]] = {}
+    n = 0
+    with frame_path.open("r", encoding="utf-8-sig", newline="") as handle:
+        reader = csv.DictReader(handle)
+        missing = sorted(required.difference(reader.fieldnames or []))
+        if missing:
+            raise ValueError(f"corrected frame is missing required columns {missing}")
+        for row in reader:
+            n += 1
+            hadm = row.get("hadm_id", "")
+            subject = row.get("subject_id", "")
+            if not hadm or not subject:
+                raise ValueError("corrected frame contains a missing admission or patient key")
+            if hadm in rows:
+                raise ValueError("corrected frame contains duplicate admissions")
+            for flag in ("icd_ap_any", "icd_ap_primary", "enz_any", "enz_full_ge3",
+                         "text_pain_pos", "text_pain_neg", "img_pos", "img_neg"):
+                if row.get(flag) not in ("True", "False"):
+                    raise ValueError(f"corrected frame has an invalid Boolean value for {flag}")
+            rows[hadm] = row
+    expected_rows = summary.get("frame_rows")
+    if not isinstance(expected_rows, int) or expected_rows != n:
+        raise ValueError("corrected frame row count does not match its COMPLETE summary")
+    if n != expected_n:
+        raise ValueError(f"corrected frame has {n} rows; expected exactly {expected_n}")
+    if summary.get("expected_frame_rows") not in (None, n):
+        raise ValueError("corrected frame row count differs from expected_frame_rows")
+    if sha256(frame_path) != actual_hash or sha256(summary_path) != summary_hash:
+        raise ValueError("corrected frame or extraction summary changed during validation")
+    CORRECTED_SUMMARY = summary
+    CORRECTED_FRAME_SHA256 = actual_hash
+    CORRECTED_SUMMARY_SHA256 = summary_hash
+    CORRECTED_EXPECTED_N = expected_n
+    return rows
+
+
+def make_reference_inputs(labels_path: Path, corrected: dict[str, dict[str, str]]) -> dict[str, dict[str, object]]:
     ref_dir = PROJECT / "03_reference_standard"
     split_path = ref_dir / "DEV_VALIDATION_SPLIT.csv"
     packet_path = ref_dir / "PACKET_MANIFEST.csv"
@@ -116,9 +186,45 @@ def make_reference_inputs(labels_path: Path) -> dict[str, dict[str, object]]:
         for row in read_csv(labels_path)
         if row["variant"] == "strict"
     }
-    packet_case = {row["hadm_id"]: row["review_case_id"] for row in read_csv(packet_path)}
+    packet_rows = read_csv(packet_path)
+    packet_case = {row["hadm_id"]: row["review_case_id"] for row in packet_rows}
+    sample_path = ref_dir / "FORMAL_SAMPLE_LIST.csv"
+    pilot_path = ref_dir / "PILOT_SAMPLE_LIST.csv"
+    sample_rows = read_csv(sample_path)
+    pilot_rows = read_csv(pilot_path)
     split_rows = read_csv(split_path)
     val = [row for row in split_rows if row["split"] == "val"]
+    split_counts = Counter(row["split"] for row in split_rows)
+    # Interpret the filenames using the observed sets: FORMAL_SAMPLE_LIST has
+    # the 800 formal admissions and equals the dev/validation split. The
+    # 900-case packet/label set is 100 pilot + those 800 formal admissions.
+    sample_hadm = {row["hadm_id"] for row in sample_rows if row.get("hadm_id")}
+    pilot_hadm = {row["hadm_id"] for row in pilot_rows if row.get("hadm_id")}
+    split_hadm = {row["hadm_id"] for row in split_rows if row.get("hadm_id")}
+    packet_hadm = {row["hadm_id"] for row in packet_rows if row.get("hadm_id")}
+    packet_cases = {row["review_case_id"] for row in packet_rows if row.get("review_case_id")}
+    strict_case_rows = [row for row in read_csv(labels_path) if row["variant"] == "strict"]
+    strict_cases = {row["review_case_id"] for row in strict_case_rows if row.get("review_case_id")}
+    if (
+        len(sample_rows) != 800 or len(sample_hadm) != 800
+        or len(pilot_rows) != 100 or len(pilot_hadm) != 100
+        or len(split_rows) != 800 or len(split_hadm) != 800
+        or (split_counts["dev"], split_counts["val"]) != (560, 240)
+        or set(split_counts) != {"dev", "val"}
+        or sample_hadm != split_hadm
+        or pilot_hadm & sample_hadm
+        or len(pilot_hadm | sample_hadm) != 900
+        or packet_hadm != pilot_hadm | sample_hadm
+        or packet_cases != strict_cases
+        or len(packet_case) != len(packet_rows)
+        or len(packet_cases) != len(packet_rows)
+        or len(strict_cases) != len(strict_case_rows)
+    ):
+        raise ValueError(
+            "Frozen reference-set audit failed: expected 800 formal = 560 dev + 240 val, "
+            "100 disjoint pilot admissions, and packets/strict labels covering their "
+            "900-case union"
+        )
     if not val or len({row["hadm_id"] for row in val}) != len(val):
         raise ValueError("Validation sample is empty or has duplicate admissions")
     if any(not truth(row["representative"]) for row in val):
@@ -138,6 +244,11 @@ def make_reference_inputs(labels_path: Path) -> dict[str, dict[str, object]]:
         case_id = packet_case.get(row["hadm_id"])
         if case_id is None or case_id not in strict_labels:
             raise ValueError("A validation admission has no strict reference label")
+        corrected_row = corrected.get(row["hadm_id"])
+        if corrected_row is None:
+            raise ValueError("a frozen validation admission is absent from the COMPLETE corrected frame")
+        if corrected_row["stratum"] != row["pat_stratum"]:
+            raise ValueError("corrected extraction changed a frozen validation stratum")
         label = strict_labels[case_id]
         label_counts[label] += 1
         staged.append(
@@ -145,20 +256,20 @@ def make_reference_inputs(labels_path: Path) -> dict[str, dict[str, object]]:
                 "stratum": row["pat_stratum"],
                 "final_label": label,
                 "weight": pools[row["pat_stratum"]] / val_by_stratum[row["pat_stratum"]],
-                "P0": truth(row["icd_ap_any"]),
-                "P1": truth(row["icd_ap_primary"]),
-                "enzyme_ge3": truth(row["enz_full_ge3"]),
-                "has_enzyme": truth(row["enz_any"]),
-                "pain_pos": truth(row["text_pain_pos"]),
-                "pain_neg": truth(row["text_pain_neg"]),
-                "image_pos": truth(row["img_pos"]),
-                "image_neg": truth(row["img_neg"]),
+                "P0": truth(corrected_row["icd_ap_any"]),
+                "P1": truth(corrected_row["icd_ap_primary"]),
+                "enzyme_ge3": truth(corrected_row["enz_full_ge3"]),
+                "has_enzyme": truth(corrected_row["enz_any"]),
+                "pain_pos": truth(corrected_row["text_pain_pos"]),
+                "pain_neg": truth(corrected_row["text_pain_neg"]),
+                "image_pos": truth(corrected_row["img_pos"]),
+                "image_neg": truth(corrected_row["img_neg"]),
             }
         )
 
     strict_n = label_counts["definitive_AP"] + label_counts["non_AP"]
     probable_pos_n = strict_n + label_counts["probable_AP"]
-    probable_neg_n = probable_pos_n
+    probable_neg_n = strict_n + label_counts["probable_AP"]
     if (strict_n, label_counts["definitive_AP"], label_counts["non_AP"]) != (86, 20, 66):
         raise ValueError(f"Strict validation counts mismatch: {label_counts}")
     if probable_pos_n != 143 or probable_neg_n != 143:
@@ -192,6 +303,8 @@ def make_reference_inputs(labels_path: Path) -> dict[str, dict[str, object]]:
     )
     label_source_path = labels_path.relative_to(PROJECT).as_posix()
     return {
+        "corrected_frame_sha256": CORRECTED_FRAME_SHA256,
+        "corrected_frame_rows": CORRECTED_EXPECTED_N,
         "validation_inputs.csv": {"rows": len(staged), "sha256": sha256(OUT / "validation_inputs.csv")},
         "sampling_design_inputs.csv": {"rows": len(design_rows), "sha256": sha256(OUT / "sampling_design_inputs.csv")},
         "counts": {
@@ -219,20 +332,40 @@ def make_reference_inputs(labels_path: Path) -> dict[str, dict[str, object]]:
     }
 
 
-def make_downstream_input() -> dict[str, object]:
-    frame_path = PROJECT / "03_reference_standard" / "CANDIDATE_FRAME.csv"
+def _parse_datetime(value: str) -> datetime | None:
+    if not value:
+        return None
+    try:
+        return datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise ValueError("corrected frame contains an invalid admission/discharge timestamp") from exc
+
+
+def make_downstream_input(frame_path: Path) -> dict[str, object]:
     values = ("P0", "P1", "P2", "P3")
-    patient_summary: dict[str, dict[str, int]] = defaultdict(
-        lambda: {f"n_{p}": 0 for p in values} | {f"d_{p}": 0 for p in values}
-    )
+    initial_hash = sha256(frame_path)
+    if CORRECTED_FRAME_SHA256 is not None and initial_hash != CORRECTED_FRAME_SHA256:
+        raise ValueError("corrected frame SHA-256 changed between validation and downstream staging")
+    patient_tokens: dict[str, str] = {}
     totals = {p: {"n": 0, "deaths": 0} for p in values}
     total_rows = 0
-
+    patient_counts: dict[str, dict[str, int]] = {}
+    anonymous_admissions: list[dict[str, object]] = []
     with frame_path.open("r", encoding="utf-8-sig", newline="") as handle:
         for row in csv.DictReader(handle):
             total_rows += 1
             subject = row["subject_id"]
+            token = patient_tokens.setdefault(subject, secrets.token_hex(12))
+            counts = patient_counts.setdefault(token, {f"{x}_{p}": 0 for p in values for x in ("n", "d")})
             death = bool(row.get("deathtime"))
+            icu_use = int((row.get("n_icustays") or "0") not in ("", "0"))
+            admit = _parse_datetime(row.get("admittime", ""))
+            discharge = _parse_datetime(row.get("dischtime", ""))
+            los = None
+            if admit is not None and discharge is not None:
+                # The prespecified endpoint keeps every parseable timestamp
+                # difference; staging must not introduce a positive-LOS filter.
+                los = (discharge - admit).total_seconds() / 86400
             icd_any = truth(row.get("icd_ap_any"))
             icd_primary = truth(row.get("icd_ap_primary"))
             enzyme_ge3 = truth(row.get("enz_full_ge3"))
@@ -245,36 +378,34 @@ def make_downstream_input() -> dict[str, object]:
                 "P2": icd_any and has_enzyme and enzyme_ge3,
                 "P3": int(pain) + int(enzyme_ge3) + int(image) >= 2,
             }
-            if any(memberships.values()):
-                patient = patient_summary[subject]
-                for phenotype, member in memberships.items():
-                    if member:
-                        patient[f"n_{phenotype}"] += 1
-                        patient[f"d_{phenotype}"] += int(death)
-                        totals[phenotype]["n"] += 1
-                        totals[phenotype]["deaths"] += int(death)
+            if (memberships["P1"] and not memberships["P0"]) or (
+                memberships["P2"] and not memberships["P0"]
+            ):
+                raise ValueError("corrected admission violates P1/P2 nesting within P0")
+            safe = {"cluster_token": token, **{p: int(member) for p, member in memberships.items()},
+                    "death": int(death), "icu_use": icu_use, "los_days": "" if los is None else los}
+            anonymous_admissions.append(safe)
+            for phenotype, member in memberships.items():
+                if member:
+                    counts[f"n_{phenotype}"] += 1
+                    counts[f"d_{phenotype}"] += int(death)
+                    totals[phenotype]["n"] += 1
+                    totals[phenotype]["deaths"] += int(death)
 
-    expected = {
-        "P0": {"n": 3266, "deaths": 123},
-        "P1": {"n": 1825, "deaths": 15},
-        "P2": {"n": 887, "deaths": 39},
-        "P3": {"n": 22725, "deaths": 819},
-    }
-    if total_rows != 546028:
-        raise ValueError(f"Candidate frame row count mismatch: {total_rows}")
-    if totals != expected:
-        raise ValueError(f"Candidate-frame phenotype/death counts do not match frozen aggregate: {totals}")
+    final_hash = sha256(frame_path)
+    if final_hash != initial_hash or (
+        CORRECTED_FRAME_SHA256 is not None and final_hash != CORRECTED_FRAME_SHA256
+    ):
+        raise ValueError("corrected frame SHA-256 changed during downstream staging")
+    if CORRECTED_EXPECTED_N is not None and total_rows != CORRECTED_EXPECTED_N:
+        raise ValueError("downstream staging row count differs from the validated corrected frame")
 
-    # Random group tokens have no mapping to source patient IDs in the payload.
-    output_rows: list[dict[str, object]] = []
-    # Preserve the original sorted-subject resampling order without sending IDs.
-    ordered_patients = sorted(patient_summary)
-    tokens = [secrets.token_hex(12) for _ in ordered_patients]
-    for token, subject in zip(tokens, ordered_patients):
-        summary = patient_summary[subject]
-        output_rows.append({"cluster_token": token, **summary})
+    # Original subject/admission identifiers are replaced by random patient-cluster tokens.
+    output_rows = [{"cluster_token": token, **summary} for token, summary in patient_counts.items()]
     fields = ["cluster_token"] + [f"{x}_{p}" for p in values for x in ("n", "d")]
     write_csv(OUT / "mimic_patient_cluster_counts.csv", output_rows, fields)
+    write_csv(OUT / "mimic_admission_cluster_outcomes.csv", anonymous_admissions,
+              ["cluster_token", *values, "death", "icu_use", "los_days"])
     return {
         "mimic_patient_cluster_counts.csv": {
             "rows": len(output_rows),
@@ -282,89 +413,82 @@ def make_downstream_input() -> dict[str, object]:
             "columns": fields,
             "contains_original_patient_or_admission_ids": False,
         },
-        "source_hash": sha256(frame_path),
-        "source_relative_path": "03_reference_standard/CANDIDATE_FRAME.csv",
+        "mimic_admission_cluster_outcomes.csv": {
+            "rows": len(anonymous_admissions),
+            "sha256": sha256(OUT / "mimic_admission_cluster_outcomes.csv"),
+            "columns": ["cluster_token", *values, "death", "icu_use", "los_days"],
+            "contains_original_patient_or_admission_ids": False,
+        },
+        "source_hash": final_hash,
+        "source_relative_path": "corrected_frame.csv",
         "source_rows": total_rows,
         "phenotype_death_totals": totals,
+        "base_admissions": total_rows,
+        "patient_clusters": len(output_rows),
         "random_cluster_tokens": True,
     }
 
 
-def make_aggregate_inputs() -> dict[str, object]:
-    root = PROJECT
-    eicu = json.loads((root / "05_transport" / "EICU_TRANSPORT_REPORT.json").read_text(encoding="utf-8"))
-    nwicu = json.loads((root / "05_transport" / "NWICU_TRANSPORT_REPORT.json").read_text(encoding="utf-8"))
-    sic_hirid = json.loads((root / "05_transport" / "SICDB_AND_HIRID_REPORT.json").read_text(encoding="utf-8"))
-    downstream = json.loads((root / "06_downstream" / "MIMIC_DOWNSTREAM.json").read_text(encoding="utf-8"))
-    eicu_downstream = json.loads((root / "06_downstream" / "EICU_NWICU_SICDB_DOWNSTREAM.json").read_text(encoding="utf-8"))
-    risk = json.loads((root / "06_downstream" / "MIMIC_RISK_MODEL.json").read_text(encoding="utf-8"))
+def validate_approved_external_context(transport: dict[str, object]) -> None:
+    """Reject internally consistent but unapproved external transport counts."""
+    for context, expected in APPROVED_EXTERNAL_CONTEXT_COUNTS.items():
+        values = transport.get(context)
+        if not isinstance(values, dict):
+            raise ValueError(f"frozen transport context is missing {context}")
+        observed: dict[str, int] = {}
+        for key in expected:
+            raw = values.get(key)
+            if isinstance(raw, bool) or not isinstance(raw, (int, str)) or not str(raw).isdigit():
+                raise ValueError(f"{context} frozen count {key} is not an integer")
+            observed[key] = int(raw)
+        if observed != expected:
+            raise ValueError(
+                f"{context} frozen counts differ from the approved context: "
+                f"observed={observed}, expected={expected}"
+            )
 
-    safe = {
-        "transport": {
-            "MIMIC": {
-                "base_n": downstream["base_cohort"]["n_admissions"],
-                "yield": {k: downstream["membership"][k] for k in ("P0", "P1", "P2", "P3")},
-                "deaths": {"P0": 123, "P1": 15, "P2": 39, "P3": 819},
-            },
-            "eICU": {
-                "base_n": eicu_downstream["eICU"]["base_stays"],
-                "P0": eicu["code_system"]["ap_stays_any"],
-                "P1": eicu["code_system"]["primary_major"],
-                "P2_proxy": eicu["proxy_uln"]["P2_proxy_yield"],
-                "P2_direct_status": "not_computable",
-                "P3_status": "not_computable",
-                "P4_status": "not_computable",
-                "P0_P2_decomposition": eicu_downstream["eICU"]["decomposition"]["P0_vs_P2"],
-            },
-            "NWICU": {
-                "base_n": nwicu["n_admissions"],
-                "P0": nwicu["P0_any_icd"]["yield"],
-                "P1": nwicu["P1_primary_icd"]["yield"],
-                "P2": nwicu["P2_icd_plus_enzyme"]["yield"],
-                "P3_status": nwicu["P3"]["status"],
-                "P4_status": nwicu["P4_P5"]["status"],
-                "P2_definition": "ap_any intersection enz_ge3, per code/audit source",
-            },
-            "SICdb": {
-                "base_n": sic_hirid["SICdb"]["n_cases"],
-                "P0": sic_hirid["SICdb"]["P0"]["yield"],
-                "P0_status": sic_hirid["SICdb"]["P0"]["status"],
-                "P1": sic_hirid["SICdb"]["P1"]["yield"],
-                "P1_status": sic_hirid["SICdb"]["P1"]["status"],
-                "P2_status": sic_hirid["SICdb"]["P2"]["status"],
-                "P3_P4_status": sic_hirid["SICdb"]["P3_P4_P5"]["status"],
-            },
-            "HiRID": {
-                "base_n": sic_hirid["HiRID"]["n_patients"],
-                "P0_P1_P2_status": sic_hirid["HiRID"]["P0_P1_P2"],
-                "P3_status": sic_hirid["HiRID"]["P3"],
-                "P4_P5_status": sic_hirid["HiRID"]["P4_P5"],
-            },
-        },
-        "downstream_prior": {
-            "base_n": downstream["base_cohort"]["n_admissions"],
-            "P0_n": downstream["membership"]["P0"],
-            "P0_deaths": 123,
-            "P1_n": downstream["membership"]["P1"],
-            "P1_deaths": 15,
-        },
+
+def make_aggregate_inputs(downstream: dict[str, object], frozen_context_file: Path) -> dict[str, object]:
+    """Retain frozen non-MIMIC transport context, refreshing MIMIC from corrected flags."""
+    safe = json.loads(frozen_context_file.read_text(encoding="utf-8"))
+    if not isinstance(safe, dict) or not isinstance(safe.get("transport"), dict):
+        raise ValueError("frozen aggregate context must contain a transport object")
+    transport = safe["transport"]
+    required_contexts = {"MIMIC", "eICU", "NWICU", "SICdb", "HiRID"}
+    if set(transport) != required_contexts:
+        raise ValueError("frozen aggregate context has an unexpected transport-context set")
+    validate_approved_external_context(transport)
+    totals = downstream["phenotype_death_totals"]
+    base_n = int(downstream["base_admissions"])
+    transport["MIMIC"] = {
+        "base_n": base_n,
+        "yield": {p: int(totals[p]["n"]) for p in ("P0", "P1", "P2", "P3")},
+        "deaths": {p: int(totals[p]["deaths"]) for p in ("P0", "P1", "P2", "P3")},
     }
-    path = OUT / "aggregate_context_inputs.json"
-    path.write_text(json.dumps(safe, ensure_ascii=False, indent=2), encoding="utf-8")
-    sources = [
-        root / "05_transport" / "EICU_TRANSPORT_REPORT.json",
-        root / "05_transport" / "NWICU_TRANSPORT_REPORT.json",
-        root / "05_transport" / "SICDB_AND_HIRID_REPORT.json",
-        root / "06_downstream" / "MIMIC_DOWNSTREAM.json",
-        root / "06_downstream" / "EICU_NWICU_SICDB_DOWNSTREAM.json",
-        root / "06_downstream" / "MIMIC_RISK_MODEL.json",
-        root / "code" / "audit" / "eicu_downstream.py",
-        root / "code" / "audit" / "nwicu_transport.py",
-        root / "code" / "audit" / "mimic_risk_model.py",
-    ]
+    transport["eICU"]["P2_proxy_definition"] = (
+        "P0 intersect any ICU-associated lipase >180 U/L or amylase >330 U/L record; "
+        "all available labtime offsets were eligible; fixed literature thresholds, "
+        "not local 3xULN and not the MIMIC -24/+48 hour window"
+    )
+    transport["NWICU"]["P2_definition"] = (
+        "partial, lipase-only: P0 intersect lipase >=3x row-specific upper reference limit; "
+        "unit/reference pairing caveat remains; this is not the eICU fixed-threshold proxy"
+    )
+    safe["downstream_prior"] = {
+        "base_n": base_n,
+        "P0_n": int(totals["P0"]["n"]),
+        "P0_deaths": int(totals["P0"]["deaths"]),
+        "P1_n": int(totals["P1"]["n"]),
+        "P1_deaths": int(totals["P1"]["deaths"]),
+        "source": "recomputed from COMPLETE corrected_frame.csv",
+    }
+    out = OUT / "aggregate_context_inputs.json"
+    out.write_text(json.dumps(safe, ensure_ascii=False, indent=2), encoding="utf-8")
     return {
-        path.name: {"sha256": sha256(path), "bytes": path.stat().st_size},
-        "source_hashes": {p.relative_to(root).as_posix(): sha256(p) for p in sources},
+        out.name: {"sha256": sha256(out), "bytes": out.stat().st_size},
+        "frozen_context_sha256": sha256(frozen_context_file),
+        "frozen_context_source": frozen_context_file.name,
+        "approved_external_context_counts": APPROVED_EXTERNAL_CONTEXT_COUNTS,
     }
 
 
@@ -375,32 +499,72 @@ def main() -> None:
                         help="Path to the authorized trace_pheno project (or set TRACE_PHENO_PROJECT_ROOT).")
     parser.add_argument(
         "--reference-label-file",
+        required=True,
         help=(
             "Exact reference-label CSV to use; relative paths are resolved under "
-            "<project-root>/03_reference_standard. Required when multiple candidates exist."
+            "<project-root>/03_reference_standard."
         ),
     )
+    parser.add_argument("--corrected-frame", required=True,
+                        help="COMPLETE corrected_frame.csv produced by the reviewed extraction")
+    parser.add_argument("--corrected-summary",
+                        help="COMPLETE corrected_extraction_summary.json (defaults beside corrected frame)")
+    parser.add_argument("--frozen-transport-context", required=True,
+                        help="Frozen aggregate context JSON; only non-MIMIC values are retained")
     args = parser.parse_args()
     if not args.project_root:
         parser.error("supply --project-root or set TRACE_PHENO_PROJECT_ROOT")
     PROJECT = Path(args.project_root).expanduser().resolve()
-    required = [PROJECT / "03_reference_standard", PROJECT / "05_transport", PROJECT / "06_downstream"]
-    if not all(path.is_dir() for path in required):
-        parser.error("project root must contain 03_reference_standard, 05_transport, and 06_downstream")
+    if not (PROJECT / "03_reference_standard").is_dir():
+        parser.error("project root must contain 03_reference_standard")
     try:
         labels_path = resolve_reference_labels(PROJECT / "03_reference_standard", args.reference_label_file)
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
     OUT.mkdir(parents=True, exist_ok=True)
+    corrected_frame = Path(args.corrected_frame).expanduser().resolve()
+    corrected_summary = (Path(args.corrected_summary).expanduser().resolve()
+                         if args.corrected_summary else corrected_frame.parent / "corrected_extraction_summary.json")
+    frozen_context = Path(args.frozen_transport_context).expanduser().resolve()
+    try:
+        corrected = corrected_flags_by_hadm(corrected_frame, corrected_summary)
+        reference_inputs = make_reference_inputs(labels_path, corrected)
+        downstream_inputs = make_downstream_input(corrected_frame)
+        aggregate_inputs = make_aggregate_inputs(downstream_inputs, frozen_context)
+    except (OSError, ValueError, json.JSONDecodeError) as exc:
+        parser.error(str(exc))
+    frame_snapshot = CORRECTED_FRAME_SHA256
+    summary_snapshot = CORRECTED_SUMMARY_SHA256
+    if not frame_snapshot or not summary_snapshot:
+        parser.error("corrected extraction snapshot was not validated")
+    if (
+        reference_inputs.get("corrected_frame_sha256") != frame_snapshot
+        or downstream_inputs.get("source_hash") != frame_snapshot
+        or sha256(corrected_frame) != frame_snapshot
+        or sha256(corrected_summary) != summary_snapshot
+    ):
+        parser.error("corrected frame or summary changed across staging passes")
     manifest = {
         "purpose": "Minimal aggregate and de-identified inputs for restricted reproducible analyses",
         "reference_seed": SEED_REFERENCE,
         "reference_bootstrap_replicates": 5000,
         "downstream_seed": SEED_DOWNSTREAM,
         "downstream_bootstrap_replicates": 2000,
-        "reference": make_reference_inputs(labels_path),
-        "downstream": make_downstream_input(),
-        "aggregate": make_aggregate_inputs(),
+        "reference": reference_inputs,
+        "downstream": downstream_inputs,
+        "aggregate": aggregate_inputs,
+        "corrected_extraction": {
+            "summary_filename": corrected_summary.name,
+            "summary_sha256": summary_snapshot,
+            "frame_filename": corrected_frame.name,
+            "frame_sha256": frame_snapshot,
+            "completion_status": CORRECTED_SUMMARY["completion_status"] if CORRECTED_SUMMARY else None,
+            "pending_stages": CORRECTED_SUMMARY["pending_stages"] if CORRECTED_SUMMARY else None,
+            "frame_rows": len(corrected),
+            "expected_frame_rows": CORRECTED_EXPECTED_N,
+            "production_expected_frame_rows": PRODUCTION_EXPECTED_FRAME_ROWS,
+            "expected_rows_overridden": CORRECTED_EXPECTED_N != PRODUCTION_EXPECTED_FRAME_ROWS,
+        },
     }
     (OUT / "input_manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(manifest, ensure_ascii=False, indent=2))

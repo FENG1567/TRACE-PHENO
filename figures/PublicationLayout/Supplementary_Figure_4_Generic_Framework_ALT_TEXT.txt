@@ -1,0 +1,1 @@
+The workflow connects clinical definitions, source evidence and mappings, phenotype rules, and cohort and outcome summaries. Acute pancreatitis is the empirical clinical application; acute kidney injury is a synthetic example of interface reuse.
